@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nemščina – Splošna matura – Bralno razumevanje. Vaja in rešitve 2009–2023.">
+<title>Nemščina Matura – Spomladanski izpitni rok 2014</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+/* ── Tokens ── */
+:root {
+  --bg:         #faf9f6;
+  --bg2:        #f0eeea;
+  --bg3:        #e8e5df;
+  --text:       #1a1a1a;
+  --text2:      #555;
+  --text3:      #888;
+  --accent:     #2d5a8e;
+  --accent-lt:  #4076b5;
+  --accent-bg:  #e8f0fb;
+  --border:     #d0ccc4;
+  --task-bg:    #f5efe8;
+  --task-clr:   #6b4c2a;
+  --sol-bg:     #e8f0e8;
+  --sol-border: #9bbc9b;
+  --sol-text:   #1a4a1a;
+  --card-hover: #e4e0d8;
+  --shadow:     0 1px 4px rgba(0,0,0,.08);
+  --radius:     6px;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans:  'Source Sans 3', system-ui, sans-serif;
+}
+
+/* ── Dark mode ── */
+[data-theme="dark"] {
+  --bg:         #1a1a1e;
+  --bg2:        #242428;
+  --bg3:        #2e2e34;
+  --text:       #e8e6e1;
+  --text2:      #a8a49e;
+  --text3:      #706c66;
+  --accent:     #6a9fd8;
+  --accent-lt:  #8ab8f0;
+  --accent-bg:  #1e2d3e;
+  --border:     #3a3832;
+  --task-bg:    #2a2318;
+  --task-clr:   #c8956a;
+  --sol-bg:     #1a2a1a;
+  --sol-border: #4a7a4a;
+  --sol-text:   #90cc90;
+  --card-hover: #2e2e34;
+  --shadow:     0 1px 4px rgba(0,0,0,.3);
+}
+
+/* ── Base ── */
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  transition: background .2s, color .2s;
+}
+
+/* ── Sticky header ── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+}
+
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: .55rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  flex-wrap: wrap;
+}
+
+.site-logo {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex: 1;
+  flex-wrap: wrap;
+  font-family: var(--font-sans);
+  font-size: .82rem;
+}
+
+.header-nav a {
+  color: var(--text2);
+  text-decoration: none;
+  padding: .2rem .5rem;
+  border-radius: var(--radius);
+  transition: background .15s, color .15s;
+}
+.header-nav a:hover { background: var(--bg2); color: var(--accent); }
+.header-nav .sep { color: var(--border); user-select: none; }
+.header-nav .current { color: var(--accent); font-weight: 600; }
+
+.header-actions {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+.btn-icon {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .3rem .55rem;
+  cursor: pointer;
+  font-size: .85rem;
+  color: var(--text2);
+  transition: background .15s, color .15s;
+  line-height: 1;
+  font-family: var(--font-sans);
+}
+.btn-icon:hover { background: var(--bg3); color: var(--text); }
+
+/* ── Page content ── */
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── Page title ── */
+.page-title {
+  font-family: var(--font-sans);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: .5rem;
+  margin-bottom: .4rem;
+}
+
+.page-subtitle {
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  color: var(--text2);
+  margin-bottom: 2rem;
+}
+
+/* ── Index year grid ── */
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: .7rem;
+  margin: 1.2rem 0 2.5rem;
+}
+
+.year-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .8rem 1rem;
+  font-family: var(--font-sans);
+  text-decoration: none;
+  color: var(--text);
+  transition: background .15s, border-color .15s, transform .1s;
+  display: block;
+}
+.year-card:hover {
+  background: var(--card-hover);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.year-card .yc-year    { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+.year-card .yc-session { font-size: .78rem; color: var(--text2); margin-top: .1rem; }
+.year-card .yc-badge {
+  display: inline-block;
+  font-size: .7rem;
+  background: var(--sol-bg);
+  color: var(--sol-text);
+  border: 1px solid var(--sol-border);
+  border-radius: 3px;
+  padding: .1rem .35rem;
+  margin-top: .35rem;
+}
+
+/* ── Vocab link banner ── */
+.vocab-banner {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: .8rem 1.2rem;
+  margin-bottom: 2rem;
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+.vocab-banner a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.vocab-banner a:hover { text-decoration: underline; }
+
+/* ── Exam section ── */
+.exam-section { margin-bottom: 3.5rem; }
+
+.exam-header {
+  font-family: var(--font-sans);
+  background: var(--accent);
+  color: #fff;
+  padding: .75rem 1.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+/* ── Reading text block ── */
+.text-block {
+  background: var(--bg2);
+  border-left: 4px solid var(--accent);
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 1.4rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.text-block h3 {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: .6rem;
+}
+
+.text-block p {
+  font-size: .94rem;
+  margin-bottom: .5rem;
+  color: var(--text);
+}
+.text-block p:last-child { margin-bottom: 0; }
+
+/* ── Task / Aufgabe ── */
+.aufgabe { margin-bottom: 2rem; }
+
+.aufgabe-title {
+  font-family: var(--font-sans);
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--task-clr);
+  padding: .28rem .6rem;
+  background: var(--task-bg);
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: .5rem;
+}
+
+.aufgabe-instruction {
+  font-size: .88rem;
+  font-style: italic;
+  color: var(--text2);
+  margin-bottom: .8rem;
+  line-height: 1.5;
+}
+
+/* ── Questions ── */
+.question-item {
+  margin-bottom: .7rem;
+  font-size: .93rem;
+  display: flex;
+  gap: .4rem;
+  align-items: baseline;
+}
+
+.q-num {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 1.4rem;
+  flex-shrink: 0;
+}
+
+.q-text { flex: 1; }
+
+.answer-line {
+  border-bottom: 1.5px solid var(--border);
+  min-height: 1.8rem;
+  margin: .2rem 0 .6rem 1.8rem;
+}
+
+/* ── Solutions reveal ── */
+.sol-toggle {
+  margin-top: 1rem;
+}
+
+.btn-sol {
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  font-weight: 600;
+  background: var(--sol-bg);
+  border: 1px solid var(--sol-border);
+  color: var(--sol-text);
+  padding: .4rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn-sol:hover { filter: brightness(.95); }
+
+.sol-box {
+  display: none;
+  margin-top: .8rem;
+  background: var(--sol-bg);
+  border: 1px solid var(--sol-border);
+  border-radius: var(--radius);
+  padding: .9rem 1.1rem;
+}
+.sol-box.open { display: block; }
+
+.sol-box h4 {
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--sol-text);
+  margin-bottom: .5rem;
+}
+
+.sol-row {
+  display: flex;
+  gap: .5rem;
+  font-size: .88rem;
+  margin-bottom: .3rem;
+  align-items: baseline;
+}
+.sol-num { font-weight: 700; color: var(--sol-text); min-width: 1.4rem; }
+.sol-ans { color: var(--text); }
+
+/* ── Section divider ── */
+hr.divider {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 2.5rem 0;
+}
+
+/* ── Exam navigation (prev/next) ── */
+.exam-nav {
+  display: flex;
+  gap: .5rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: .88rem;
+}
+.exam-nav a {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .5rem .9rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--accent);
+  transition: background .15s;
+}
+.exam-nav a:hover { background: var(--bg3); }
+.exam-nav .next { margin-left: auto; }
+
+/* ── Vocab / Frequency page ── */
+.freq-intro {
+  font-family: var(--font-sans);
+  font-size: .88rem;
+  color: var(--text2);
+  background: var(--bg2);
+  padding: .9rem 1.2rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.section-header {
+  font-family: var(--font-sans);
+  background: var(--accent);
+  color: #fff;
+  padding: .65rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 2rem 0 1rem;
+  border-radius: var(--radius);
+}
+
+.search-input {
+  width: 100%;
+  padding: .55rem .9rem;
+  font-family: var(--font-serif);
+  font-size: .93rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  margin-bottom: 1rem;
+  transition: border-color .15s;
+}
+.search-input:focus { outline: none; border-color: var(--accent); }
+
+.freq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+  margin-bottom: 2rem;
+}
+.freq-table th {
+  background: var(--bg2);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  padding: .45rem .7rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  position: sticky;
+  top: 48px;
+}
+.freq-table td {
+  padding: .38rem .7rem;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+.freq-table tbody tr:nth-child(even) td { background: var(--bg2); }
+.freq-table td.tc-rank { width: 2.5rem; text-align: center; color: var(--text3); font-size: .78rem; }
+.freq-table td.tc-word { width: 28%; color: var(--accent); font-weight: 600; }
+.freq-table td.tc-meaning { width: 40%; }
+.freq-table td.tc-pos { width: 18%; color: var(--text3); font-style: italic; font-size: .8rem; }
+.freq-table td.tc-freq { width: 7%; text-align: center; color: var(--text3); font-size: .8rem; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .header-inner { padding: .45rem 1rem; gap: .5rem; }
+  .page { padding: 1.2rem 1rem 3rem; }
+  .year-grid { grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+  .freq-table td.tc-pos,  .freq-table th:nth-child(4),
+  .freq-table td.tc-freq, .freq-table th:nth-child(5) { display: none; }
+  .text-block { padding: .9rem 1rem; }
+  .exam-header { font-size: .95rem; }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .page { padding: 1.5rem 1.5rem 3rem; }
+  .year-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media print {
+  .site-header, .exam-nav, .sol-toggle button, .btn-icon { display: none !important; }
+  .sol-box { display: block !important; }
+  .page { padding: 0; max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="../index.html">🇩🇪 Nemščina Matura</a>
+    <nav class="header-nav">
+      <a href="../index.html">Izpiti</a>
+      <span class="sep">·</span>
+      <a href="../frequent_words.html">Besedišče</a>
+      <span class="sep">·</span><span class="current">Spomladanski izpitni rok 2014</span>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-icon" id="theme-btn" onclick="toggleTheme()" title="Preklopi temo">🌙</button>
+    </div>
+  </div>
+</header>
+<main class="page ">
+
+<h1 class="page-title">Spomladanski izpitni rok 2014</h1>
+<p class="page-subtitle">Nemščina · Splošna matura · Izpitna pola 1A · Osnovna raven · Vir: RIC</p>
+
+<div class="exam-section">
+  <div class="exam-header">
+    <span>Spomladanski izpitni rok 2014</span>
+  </div>
+  <div class="text-block">
+<h3>Neue Freundschaften durch Mentorenprogramme</h3>
+<p>Die 21-jährige Erika aus der Slowakei und ihre verstanden hat“, erklärt Pia ihre Strategie.</p>
+<p>Mentorin Pia lernten sich durch das „Wenn ich Pia sehe, weiß ich sofort, dass ich</p>
+<p>Mentorenprogramm an der Universität jetzt Deutsch sprechen muss“, lacht Erika.</p>
+<p>Bielefeld kennen. Pia arbeitet im International</p>
+<p>Office der Uni und durfte deshalb vor allen Konversationen effektiver als Sprachkurs</p>
+<p>anderen einen Blick auf die</p>
+<p>Incomings des nächsten Semesters - Wenn man die fröhlichen jungen</p>
+<p>darunter auch Erika - werfen. Die Frauen erlebt, käme man nie auf die</p>
+<p>Entscheidung, die sympathische Idee, dass diese beiden sich jemals</p>
+<p>Slowakin zu betreuen, fiel spontan: mit einem Buch in die Bibliothek</p>
+<p>„Auf dem Foto hat sie so schön verziehen würden, um stur und</p>
+<p>gelacht“, erinnert sich die 24-Jährige. trocken Deutsch zu pauken. Dieser</p>
+<p>Eindruck trügt nicht, denn tatsächlich</p>
+<p>„Rotkäppchen” verstehen sich auf kam das Deutschtraining bei den</p>
+<p>Anhieb beiden Studentinnen eher nebenbei.</p>
+<p>Erika und Pia trafen sich oft zum</p>
+<p>Dieser erste Eindruck hat sich bestätigt. Bummeln und Kochen oder bereisten</p>
+<p>Obwohl die beiden aus völlig unterschiedlichen Deutschland. Im August eroberten sie zum</p>
+<p>Studiengängen kommen – Pia studiert Deutsch Beispiel Norddeutschland – Pias Heimat.</p>
+<p>als Fremdsprache und Erika Mathematik – sind Erika findet die Gespräche und Aktivitäten mit</p>
+<p>sie sich ziemlich ähnlich. Erika und Pia waren Pia viel nützlicher, als den Deutschkurs, den</p>
+<p>von Anfang an ein Herz und eine Seele. Fragt sie besuchen musste. Die ersten Erfolge</p>
+<p>man sie über ihre gemeinsame Zeit, sprudelt bemerkte Erika, als sie im Kino war: „Ich habe</p>
+<p>es nur so aus ihnen heraus. „Erika ist sehr das erste Mal den kompletten Film verstanden</p>
+<p>offen und kommunikativ. Ich hätte es nicht und konnte an den witzigen Stellen mitlachen“,</p>
+<p>besser treffen können“, schwärmt Pia. Was die freut sie sich.</p>
+<p>beiden außerdem verbindet, verrät Erika: „Wir</p>
+<p>haben herausgefunden, dass unsere Für den Master zurück nach Deutschland</p>
+<p>Großmütter uns den gleichen Kosenamen</p>
+<p>gegeben haben, nämlich Piroschka.“ Übersetzt Erika ist stolz, dass sie alle Kurse an der Uni</p>
+<p>heißt das so viel wie „Rotkäppchen“. Vor ihrer bestanden hat, denn alle wurden auf Deutsch</p>
+<p>Ankunft hatte Erika bereits in der Schule unterrichtet. Nach fünf Monaten in der</p>
+<p>Deutsch gelernt, war aber ein bisschen aus der Bundesrepublik musste sie im August erst mal</p>
+<p>Übung. Alle Angst vor zurück in die Slowakei, um ihren Bachelor zu</p>
+<p>Verständigungsproblemen war bereits am beenden. „Ich habe in Deutschland eine ganz</p>
+<p>ersten Tag wie weggefegt: Als sie im April andere Welt kennen gelernt. Die jungen Leute</p>
+<p>nach Deutschland kam, war sie überrascht, hier sind viel aktiver und nicht so verschlossen</p>
+<p>dass sie doch so viel verstehen konnte. Erikas wie zu Hause“, vergleicht sie. Darum steht für</p>
+<p>Ziel war es immer, ausdrücken zu können, was sie jetzt schon fest: „Ich will in Deutschland</p>
+<p>sie will. Und dass sie das auch so schnell wie meinen Master machen.“ Bis dahin muss sie</p>
+<p>möglich schafft, war wiederum das erklärte Ziel aber nicht ganz auf Deutschland verzichten,</p>
+<p>von Pia. „Am Anfang wollte Erika lieber denn Pia wird sie in der Slowakei bald</p>
+<p>Englisch reden. Ich habe aber immer Deutsch besuchen.</p>
+<p>mit ihr gesprochen, auch wenn sie etwas nicht</p>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 1</div>
+<p class="aufgabe-instruction">Entscheiden Sie, ob folgende Behauptungen richtig (R) oder falsch (F) sind, und markieren Sie
+jeweils den entsprechenden Buchstaben ().</p>
+<div class="question-item"><span class="q-num">1.</span><span class="q-text">Pia konnte sich die ausländische Studentin selbst aussuchen.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">2.</span><span class="q-text">Die beiden haben sich sofort gut verstanden.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">3.</span><span class="q-text">Erikas Großmutter hieß „Piroschka.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">4.</span><span class="q-text">Am Anfang kommunizierten die beiden Studentinnen oft auf Englisch.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">5.</span><span class="q-text">In Kursen kann man am erfolgreichsten Fremdsprachen lernen.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">6.</span><span class="q-text">Erika meint, dass die jungen Leute in Deutschland sehr offen sind. (6 Punkte)</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2014-Spo-0"><h4>Rešitve – Aufgabe 1</h4><div class="sol-row"><span class="sol-num">1.</span><span class="sol-ans">R</span></div>
+<div class="sol-row"><span class="sol-num">2.</span><span class="sol-ans">R</span></div>
+<div class="sol-row"><span class="sol-num">3.</span><span class="sol-ans">F</span></div>
+<div class="sol-row"><span class="sol-num">4.</span><span class="sol-ans">F</span></div>
+<div class="sol-row"><span class="sol-num">5.</span><span class="sol-ans">F</span></div>
+<div class="sol-row"><span class="sol-num">6.</span><span class="sol-ans">R</span></div></div></div>
+</div>
+<div class="text-block">
+<h3>MadC – Weltreisende in Sachen – Graffiti</h3>
+<p>Claudia Walde ist ständig in der Luft – oder sie Ein Trend in der aktuellen Graffiti-Szene:</p>
+<p>sprüht. Weltweit. Einen Termin mit ihr zu Wegen des Internets vermischen sich die Stile:</p>
+<p>finden, kommt der Quadratur des Kreises „In London gibt es Leute, die genauso malen</p>
+<p>gleich. Wir treffen uns auf einem Parkplatz wie in Los Angeles,” sagt MadC. Sie findet es</p>
+<p>irgendwo im ostdeutschen Nirgendwo - in der „sehr schade, dass lokale Stile verloren</p>
+<p>Nähe einer Autobahn. Dann folge ich ihr gehen”.</p>
+<p>unauffällig in ihr Atelier: im letzten Winkel eines</p>
+<p>Bauernhofs. Sie bittet darum, den Namen des Claudia Walde besprüht nicht nur Wände,</p>
+<p>Dorfes nicht zu verraten. Sie will ihre Ruhe. sondern auch Leinwände, die sie in Galerien</p>
+<p>In der Szene heißt Claudia einfach nur MadC. verkauft. Sie wollte immer freie Künstlerin sein.</p>
+<p>Sie gilt als die Beste in einer Szene, die von Dafür hat sie im Anschluss an ihr Design-</p>
+<p>Männern dominiert wird. Claudia Walde ist Studium ein gut bezahltes Job-Angebot in</p>
+<p>weltweit die bekannteste aktive Graffiti- London abgelehnt. Sie hätte dort Art Director</p>
+<p>Künstlerin. Sie besprüht Wände von Mexiko werden können. „Innerhalb einer Woche</p>
+<p>bis Russland, von London bis Budapest. Dafür musste ich mich entscheiden”. Sie dachte</p>
+<p>reist sie rund um den Globus. damals: Jetzt oder nie.</p>
+<p>Die Besucher ihres Blogs: Platz eins USA, Von Graffiti-Kunst kann kaum jemand leben.</p>
+<p>gefolgt von Großbritannien. Platz drei: 15 Prozent ihrer Arbeitszeit verbringt sie mit</p>
+<p>Deutschland. Sie denkt global – lebt aber bezahlten Auftragsarbeiten. 60 Prozent sind</p>
+<p>dennoch in Halle in Sachsen-Anhalt. „unbezahlte Wände”. „Ich bin definitiv in erster</p>
+<p>Auch ihr Atelier ist alles andere als glamourös. Linie Graffiti-Sprüherin. Ich kann mir nicht</p>
+<p>Wir blicken über Felder auf die ICE-Trasse vorstellen, die Wand aufzugeben; das ist mein</p>
+<p>Leipzig-Berlin. „Ich nehme ganz selten andere Grundstein.”</p>
+<p>Künstler mit hier hin. Das hier ist mein</p>
+<p>Ruhepol.” Wir ziehen über die Felder in der Nähe ihres</p>
+<p>Da sie ihre Kindheit anfangs in Äthiopien Ateliers - zu ihrer bisher größten Arbeit: eine</p>
+<p>verbrachte, fühlte sie sich als Außenseiterin, Wand ungefähr 700 Quadratmeter groß, also</p>
+<p>als sie mit ihren Eltern nach Deutschland etwa wie ein Handballfeld. Daran hat sie vier</p>
+<p>zurückkehrte. Um dieser Rolle zu entfliehen, Monate gearbeitet. Unentgeltlich. Sie hat keine</p>
+<p>begann sie, den eigenen Namen bekannt zu Erklärung dafür, was sie fasziniert, obwohl sie</p>
+<p>machen. Sie sprühte ihn an Wände: MadC. als Frau, als Sprayerin, als Künstlerin im</p>
+<p>Denn sie wurde schon als Kind „die verrückte dreifachen Sinne in einer Außenseiterrolle lebt.</p>
+<p>Claudia” genannt. Deshalb „MadC”. Mad für „Das ist wie ein Feuer in mir, das mich immer</p>
+<p>verrückt, C für Claudia. wieder vorantreibt.”</p>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 2</div>
+<p class="aufgabe-instruction">Markieren Sie den Buchstaben der richtigen Lösung.</p>
+<div class="question-item"><span class="q-num">1.</span><span class="q-text">Claudia Walde A dominiert nicht in der Graffiti-Szene. B ist die bekannteste Graffiti-Sprüherin auf der Welt. C ist die beste in der mexikanischen Graffiti-Szene.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">2.</span><span class="q-text">Ihre größten Fans sind A Amerikaner. B Britten. C Deutsche.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">3.</span><span class="q-text">Als Kind lebte sie mit den Eltern A auf einem Bauernhof. B in Deutschland und Äthiopien. C in vielen verschiedenen Ländern der Welt.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">4.</span><span class="q-text">Die Graffiti-Szene wird allmählich A immer lokaler. B stilistisch verändert. C überall gleich.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">5.</span><span class="q-text">Claudia wollte schon immer A Art Direktorin werden. B Designerin werden. C freie Künstlerin werden.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">6.</span><span class="q-text">Als Graffiti-Sprüherin A besprüht sie viele Wände gratis. B hat kein Einkommen. C verdient sie viel Geld. (6 Punkte)</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2014-Spo-1"><h4>Rešitve – Aufgabe 2</h4><div class="sol-row"><span class="sol-num">1.</span><span class="sol-ans">B</span></div>
+<div class="sol-row"><span class="sol-num">2.</span><span class="sol-ans">A</span></div>
+<div class="sol-row"><span class="sol-num">3.</span><span class="sol-ans">B</span></div>
+<div class="sol-row"><span class="sol-num">4.</span><span class="sol-ans">C</span></div>
+<div class="sol-row"><span class="sol-num">5.</span><span class="sol-ans">C</span></div>
+<div class="sol-row"><span class="sol-num">6.</span><span class="sol-ans">A</span></div></div></div>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 3</div>
+<p class="aufgabe-instruction">Beantworten Sie kurz die folgenden Fragen. Die richtigen Lösungen finden Sie nur im Text.</p>
+<div class="question-item"><span class="q-num">1.</span><span class="q-text">Wo liegt ihr Atelier? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">2.</span><span class="q-text">Warum ist ihre Adresse nicht bekannt? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">3.</span><span class="q-text">Wie nannte man sie als Kind? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">4.</span><span class="q-text">Wie fühlte sie sich nach ihrer Rückkehr nach Deutschland? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">5.</span><span class="q-text">Was hat Claudia studiert? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">6.</span><span class="q-text">Wo steht ihr größtes Graffiti-Kunstwerk? ___ (6 Punkte)</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2014-Spo-2"><h4>Rešitve – Aufgabe 3</h4><div class="sol-row"><span class="sol-num">1.</span><span class="sol-ans"> Auf einem Bauernhof.</span></div>
+<div class="sol-row"><span class="sol-num">2.</span><span class="sol-ans">Sie will ihre Ruhe.</span></div>
+<div class="sol-row"><span class="sol-num">3.</span><span class="sol-ans">Die verrückte Claudia.</span></div>
+<div class="sol-row"><span class="sol-num">4.</span><span class="sol-ans">Als Außenseiterin.</span></div>
+<div class="sol-row"><span class="sol-num">5.</span><span class="sol-ans">Design.</span></div>
+<div class="sol-row"><span class="sol-num">6.</span><span class="sol-ans"> Auf einem Feld.</span></div></div></div>
+</div>
+</div>
+
+<nav class="exam-nav">
+  <a href="2014-autumn.html">← Jesenski 2014</a>
+  <a class="next" href="2015-autumn.html">Jesenski 2015 →</a>
+</nav>
+</main>
+<script>
+// Dark mode
+(function() {
+  const saved = localStorage.getItem('theme');
+  const sys   = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const theme = saved || (sys ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+
+function toggleTheme() {
+  const root  = document.documentElement;
+  const theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+  updateThemeBtn();
+}
+
+function updateThemeBtn() {
+  const btn   = document.getElementById('theme-btn');
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+}
+
+window.addEventListener('DOMContentLoaded', updateThemeBtn);
+
+// Solutions toggle
+function toggleSol(btn) {
+  const box = btn.nextElementSibling;
+  const open = box.classList.toggle('open');
+  btn.textContent = open ? '▲ Skrij rešitve' : '▼ Pokaži rešitve';
+}
+
+// Live search for freq table
+function filterTable(inputId, tableId) {
+  const q    = document.getElementById(inputId).value.toLowerCase();
+  const rows = document.getElementById(tableId).querySelectorAll('tbody tr');
+  rows.forEach(r => { r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
+}
+</script>
+</body>
+</html>

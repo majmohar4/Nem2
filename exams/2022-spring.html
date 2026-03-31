@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nemščina – Splošna matura – Bralno razumevanje. Vaja in rešitve 2009–2023.">
+<title>Nemščina Matura – Spomladanski izpitni rok 2022</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+/* ── Tokens ── */
+:root {
+  --bg:         #faf9f6;
+  --bg2:        #f0eeea;
+  --bg3:        #e8e5df;
+  --text:       #1a1a1a;
+  --text2:      #555;
+  --text3:      #888;
+  --accent:     #2d5a8e;
+  --accent-lt:  #4076b5;
+  --accent-bg:  #e8f0fb;
+  --border:     #d0ccc4;
+  --task-bg:    #f5efe8;
+  --task-clr:   #6b4c2a;
+  --sol-bg:     #e8f0e8;
+  --sol-border: #9bbc9b;
+  --sol-text:   #1a4a1a;
+  --card-hover: #e4e0d8;
+  --shadow:     0 1px 4px rgba(0,0,0,.08);
+  --radius:     6px;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans:  'Source Sans 3', system-ui, sans-serif;
+}
+
+/* ── Dark mode ── */
+[data-theme="dark"] {
+  --bg:         #1a1a1e;
+  --bg2:        #242428;
+  --bg3:        #2e2e34;
+  --text:       #e8e6e1;
+  --text2:      #a8a49e;
+  --text3:      #706c66;
+  --accent:     #6a9fd8;
+  --accent-lt:  #8ab8f0;
+  --accent-bg:  #1e2d3e;
+  --border:     #3a3832;
+  --task-bg:    #2a2318;
+  --task-clr:   #c8956a;
+  --sol-bg:     #1a2a1a;
+  --sol-border: #4a7a4a;
+  --sol-text:   #90cc90;
+  --card-hover: #2e2e34;
+  --shadow:     0 1px 4px rgba(0,0,0,.3);
+}
+
+/* ── Base ── */
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  transition: background .2s, color .2s;
+}
+
+/* ── Sticky header ── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+}
+
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: .55rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  flex-wrap: wrap;
+}
+
+.site-logo {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex: 1;
+  flex-wrap: wrap;
+  font-family: var(--font-sans);
+  font-size: .82rem;
+}
+
+.header-nav a {
+  color: var(--text2);
+  text-decoration: none;
+  padding: .2rem .5rem;
+  border-radius: var(--radius);
+  transition: background .15s, color .15s;
+}
+.header-nav a:hover { background: var(--bg2); color: var(--accent); }
+.header-nav .sep { color: var(--border); user-select: none; }
+.header-nav .current { color: var(--accent); font-weight: 600; }
+
+.header-actions {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+.btn-icon {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .3rem .55rem;
+  cursor: pointer;
+  font-size: .85rem;
+  color: var(--text2);
+  transition: background .15s, color .15s;
+  line-height: 1;
+  font-family: var(--font-sans);
+}
+.btn-icon:hover { background: var(--bg3); color: var(--text); }
+
+/* ── Page content ── */
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── Page title ── */
+.page-title {
+  font-family: var(--font-sans);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: .5rem;
+  margin-bottom: .4rem;
+}
+
+.page-subtitle {
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  color: var(--text2);
+  margin-bottom: 2rem;
+}
+
+/* ── Index year grid ── */
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: .7rem;
+  margin: 1.2rem 0 2.5rem;
+}
+
+.year-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .8rem 1rem;
+  font-family: var(--font-sans);
+  text-decoration: none;
+  color: var(--text);
+  transition: background .15s, border-color .15s, transform .1s;
+  display: block;
+}
+.year-card:hover {
+  background: var(--card-hover);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.year-card .yc-year    { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+.year-card .yc-session { font-size: .78rem; color: var(--text2); margin-top: .1rem; }
+.year-card .yc-badge {
+  display: inline-block;
+  font-size: .7rem;
+  background: var(--sol-bg);
+  color: var(--sol-text);
+  border: 1px solid var(--sol-border);
+  border-radius: 3px;
+  padding: .1rem .35rem;
+  margin-top: .35rem;
+}
+
+/* ── Vocab link banner ── */
+.vocab-banner {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: .8rem 1.2rem;
+  margin-bottom: 2rem;
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+.vocab-banner a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.vocab-banner a:hover { text-decoration: underline; }
+
+/* ── Exam section ── */
+.exam-section { margin-bottom: 3.5rem; }
+
+.exam-header {
+  font-family: var(--font-sans);
+  background: var(--accent);
+  color: #fff;
+  padding: .75rem 1.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+/* ── Reading text block ── */
+.text-block {
+  background: var(--bg2);
+  border-left: 4px solid var(--accent);
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 1.4rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.text-block h3 {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: .6rem;
+}
+
+.text-block p {
+  font-size: .94rem;
+  margin-bottom: .5rem;
+  color: var(--text);
+}
+.text-block p:last-child { margin-bottom: 0; }
+
+/* ── Task / Aufgabe ── */
+.aufgabe { margin-bottom: 2rem; }
+
+.aufgabe-title {
+  font-family: var(--font-sans);
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--task-clr);
+  padding: .28rem .6rem;
+  background: var(--task-bg);
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: .5rem;
+}
+
+.aufgabe-instruction {
+  font-size: .88rem;
+  font-style: italic;
+  color: var(--text2);
+  margin-bottom: .8rem;
+  line-height: 1.5;
+}
+
+/* ── Questions ── */
+.question-item {
+  margin-bottom: .7rem;
+  font-size: .93rem;
+  display: flex;
+  gap: .4rem;
+  align-items: baseline;
+}
+
+.q-num {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 1.4rem;
+  flex-shrink: 0;
+}
+
+.q-text { flex: 1; }
+
+.answer-line {
+  border-bottom: 1.5px solid var(--border);
+  min-height: 1.8rem;
+  margin: .2rem 0 .6rem 1.8rem;
+}
+
+/* ── Solutions reveal ── */
+.sol-toggle {
+  margin-top: 1rem;
+}
+
+.btn-sol {
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  font-weight: 600;
+  background: var(--sol-bg);
+  border: 1px solid var(--sol-border);
+  color: var(--sol-text);
+  padding: .4rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn-sol:hover { filter: brightness(.95); }
+
+.sol-box {
+  display: none;
+  margin-top: .8rem;
+  background: var(--sol-bg);
+  border: 1px solid var(--sol-border);
+  border-radius: var(--radius);
+  padding: .9rem 1.1rem;
+}
+.sol-box.open { display: block; }
+
+.sol-box h4 {
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--sol-text);
+  margin-bottom: .5rem;
+}
+
+.sol-row {
+  display: flex;
+  gap: .5rem;
+  font-size: .88rem;
+  margin-bottom: .3rem;
+  align-items: baseline;
+}
+.sol-num { font-weight: 700; color: var(--sol-text); min-width: 1.4rem; }
+.sol-ans { color: var(--text); }
+
+/* ── Section divider ── */
+hr.divider {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 2.5rem 0;
+}
+
+/* ── Exam navigation (prev/next) ── */
+.exam-nav {
+  display: flex;
+  gap: .5rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: .88rem;
+}
+.exam-nav a {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .5rem .9rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--accent);
+  transition: background .15s;
+}
+.exam-nav a:hover { background: var(--bg3); }
+.exam-nav .next { margin-left: auto; }
+
+/* ── Vocab / Frequency page ── */
+.freq-intro {
+  font-family: var(--font-sans);
+  font-size: .88rem;
+  color: var(--text2);
+  background: var(--bg2);
+  padding: .9rem 1.2rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.section-header {
+  font-family: var(--font-sans);
+  background: var(--accent);
+  color: #fff;
+  padding: .65rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 2rem 0 1rem;
+  border-radius: var(--radius);
+}
+
+.search-input {
+  width: 100%;
+  padding: .55rem .9rem;
+  font-family: var(--font-serif);
+  font-size: .93rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  margin-bottom: 1rem;
+  transition: border-color .15s;
+}
+.search-input:focus { outline: none; border-color: var(--accent); }
+
+.freq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+  margin-bottom: 2rem;
+}
+.freq-table th {
+  background: var(--bg2);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  padding: .45rem .7rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  position: sticky;
+  top: 48px;
+}
+.freq-table td {
+  padding: .38rem .7rem;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+.freq-table tbody tr:nth-child(even) td { background: var(--bg2); }
+.freq-table td.tc-rank { width: 2.5rem; text-align: center; color: var(--text3); font-size: .78rem; }
+.freq-table td.tc-word { width: 28%; color: var(--accent); font-weight: 600; }
+.freq-table td.tc-meaning { width: 40%; }
+.freq-table td.tc-pos { width: 18%; color: var(--text3); font-style: italic; font-size: .8rem; }
+.freq-table td.tc-freq { width: 7%; text-align: center; color: var(--text3); font-size: .8rem; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .header-inner { padding: .45rem 1rem; gap: .5rem; }
+  .page { padding: 1.2rem 1rem 3rem; }
+  .year-grid { grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+  .freq-table td.tc-pos,  .freq-table th:nth-child(4),
+  .freq-table td.tc-freq, .freq-table th:nth-child(5) { display: none; }
+  .text-block { padding: .9rem 1rem; }
+  .exam-header { font-size: .95rem; }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .page { padding: 1.5rem 1.5rem 3rem; }
+  .year-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media print {
+  .site-header, .exam-nav, .sol-toggle button, .btn-icon { display: none !important; }
+  .sol-box { display: block !important; }
+  .page { padding: 0; max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="../index.html">🇩🇪 Nemščina Matura</a>
+    <nav class="header-nav">
+      <a href="../index.html">Izpiti</a>
+      <span class="sep">·</span>
+      <a href="../frequent_words.html">Besedišče</a>
+      <span class="sep">·</span><span class="current">Spomladanski izpitni rok 2022</span>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-icon" id="theme-btn" onclick="toggleTheme()" title="Preklopi temo">🌙</button>
+    </div>
+  </div>
+</header>
+<main class="page ">
+
+<h1 class="page-title">Spomladanski izpitni rok 2022</h1>
+<p class="page-subtitle">Nemščina · Splošna matura · Izpitna pola 1A · Osnovna raven · Vir: RIC</p>
+
+<div class="exam-section">
+  <div class="exam-header">
+    <span>Spomladanski izpitni rok 2022</span>
+  </div>
+  <div class="text-block">
+<h3>An die Spitze getanzt – 0. Für einige Politiker ist Tiktok ein chinesisches</h3>
+<p>Spionagewerkzeug. Für Facebook ist Tiktok ein Konkurrent,</p>
+<p>den es nicht kopieren oder aufkaufen kann. Für hunderte</p>
+<p>Millionen junge Menschen bedeutet aber die App etwas</p>
+<p>Anderes.</p>
+<p>1. Für viele junge Menschen ist nämlich die App zu einer digitalen Heimat</p>
+<p>geworden. Hier treffen sie ihre Freunde, lachen gemeinsam über lustige</p>
+<p>Videos und informieren sich über politische Ereignisse.</p>
+<p>2. In knapp vier Jahren hat Tiktok sämtliche Download-Rekorde gebrochen. 2019 verdiente der</p>
+<p>chinesische Eigentümer Bytedance bereits drei Milliarden Dollar mit der App. 800 Millionen</p>
+<p>Menschen nutzen sie regelmäßig, davon allein 100 Millionen in den USA. Tiktok zieht viele Nutzer</p>
+<p>an und mit ihrer Hilfe hat es die App geschafft, die Welt der Plattformen kräftig</p>
+<p>durcheinanderzubringen.</p>
+<p>3. Diesen Siegeszug verdankt Tiktok drei Faktoren: seinen aggressiven Werbestrategien, seinen</p>
+<p>Nutzern und seinem Algorithmus. Nachdem Bytedance Ende 2017 die App „Musically“ erworben</p>
+<p>und mit Tiktok zusammengetan hatte, investierte das Unternehmen rund eine Milliarde Dollar in</p>
+<p>Anzeigen bei der direkten Konkurrenz wie Facebook, Instagram und Twitter. Sofort sprang die App</p>
+<p>an die Spitze der Download-Charts, binnen weniger Monate erstrahlte ein neuer Stern am Himmel</p>
+<p>der sozialen Netzwerke.</p>
+<p>4. Der Erfolg von Tiktok steht und fällt mit der Kreativität seiner Nutzer. Die Videos sind oft kurz und</p>
+<p>subversiv. Wer sich auf das Format und die Ausdrucksform einlässt, kann eine neue Welt</p>
+<p>entdecken, die auf anderen Plattformen schwer zu finden ist. Die Musikindustrie castet auf Tiktok</p>
+<p>die Stars von morgen, Agenten suchen nach talentierten Tänzern und Regisseure lassen sich von</p>
+<p>Choreografien inspirieren.</p>
+<p>5. Kreativ sind nicht nur die jugendlichen Influencer, sondern auch die chinesischen Programmierer.</p>
+<p>Sie haben einen Algorithmus entwickelt, der Nutzern Inhalte anbietet, die sie dazu bringen, die App</p>
+<p>nicht so schnell zu verlassen. Im Gegensatz zu Facebook oder Instagram müssen sich Nutzer</p>
+<p>dafür keinen Freundeskreis aufbauen. Die Empfehlungen auf der „For You“-Seite werden</p>
+<p>personalisiert, ohne dass man anderen Accounts folgt. Die App wertet dafür aus, welche Videos</p>
+<p>man sich länger ansieht, wo man kommentiert oder Likes verteilt, und schlägt auf dieser Grundlage</p>
+<p>neue Informationen vor.</p>
+<p>6. Immer mehr bringt der Algorithmus auch die politischen Inhalte nach oben. Jugendliche informieren</p>
+<p>sich über den Klimawandel, organisieren Proteste gegen Rassismus oder spielen dem US-</p>
+<p>Präsidenten Streiche. Bei einer Wahlkampfveranstaltung in den USA blieben im Juni Tausende</p>
+<p>Sitze frei. Das lag wohl auch an einer gezielten Aktion der Tiktok-Jugendlichen, die erst</p>
+<p>massenhaft Tickets reservierten und dann von zu Hause aus über die halb leere Arena lachten.</p>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 1</div>
+</div>
+<div class="text-block">
+<h3>Gleichberechtigte Modewelt</h3>
+<p>Bisher wurden kleinwüchsige Menschen von der Modeindustrie kaum berücksichtigt. Ein Label aus</p>
+<p>Berlin will das ändern.</p>
+<p>In Deutschland leben derzeit etwa 100 000 kleinwüchsige Menschen. Als kleinwüchsig gilt, wer nicht</p>
+<p>größer als 1,40 Meter ist. Als Wachstumsstörung zählt der Kleinwuchs offiziell zu den Behinderungen.</p>
+<p>Lange Zeit wurden betroffene Menschen diskriminiert. Bis vor weniger als 30 Jahren gab es</p>
+<p>beispielsweise noch Freizeitparks, in denen Kleinwüchsige als Attraktion präsentiert wurden.</p>
+<p>Das gibt es glücklicherweise heute nicht mehr. Aber aufgrund ihrer geringen Größe werden Betroffene</p>
+<p>noch heute oft weniger ernst genommen. Oder sie werden sogar beleidigt, etwa durch Worte wie</p>
+<p>„Liliputaner“ oder „Zwerg“. Auch der Alltag ist nicht immer einfach – zum Beispiel beim Kauf der</p>
+<p>Kleidung. Die meisten Kleinwüchsigen müssen sich passende Kleidung in der Kinderabteilung</p>
+<p>suchen. Doch das ist keine optimale Lösung: Ihre Körpergröße ähnelt zwar der eines Kindes, aber die</p>
+<p>Maße unterscheiden sich sehr. Daher sitzen Hosen und T-Shirts für Kinder bei kleinwüchsigen</p>
+<p>Menschen meistens nicht gut. Außerdem sind häufig Motive oder Sprüche aufgedruckt, die nicht zu</p>
+<p>Erwachsenen passen. Eine Alternative zur Kindermode ist es, sich maßgeschneiderte Kleidung</p>
+<p>anfertigen zu lassen. Aber das kostet viel mehr Geld.</p>
+<p>Die Designerin Sema Gedik aus Berlin wollte diese benachteiligte Situation verbessern. Sie hat 2017</p>
+<p>das Modelabel „Auf Augenhöhe“ gegründet und produziert seitdem Mode für Kleinwüchsige. Ihr</p>
+<p>Engagement begann allerdings schon einige Jahre vorher. Denn ihr Projekt war einzigartig und sie</p>
+<p>musste alles neu aufbauen. „Es gab nichts, keine Schneiderpuppen, keine Maßtabellen, keine</p>
+<p>Schuhe“, erzählt sie in einem Zeitungsinterview. Jeder kleinwüchsige Mensch hat unterschiedliche</p>
+<p>Proportionen und es war schwierig, einheitliche Größe festzulegen. Sema Gedik hat deshalb zuerst</p>
+<p>viele Menschen vermessen und mit diesen Daten dann eigene Konfektionsgrößen für Kleinwüchsige</p>
+<p>erstellt. Bis heute arbeitet sie eng mit ihren Kunden zusammen und entwickelt ihre Maßtabellen</p>
+<p>weiter, um das Angebot immer mehr zu erweitern und zu verbessern. Mit ihrem Unternehmen hat</p>
+<p>Sema Gedik einen entscheidenden Beitrag zur Integration geleistet: Erstmals ist es Menschen mit</p>
+<p>Kleinwuchs möglich, passende modische Klamotten ganz einfach im Online-Shop zu bestellen. Ihre</p>
+<p>Kollektion konnte die Designerin sogar schon auf der Berliner Modewoche präsentieren – natürlich mit</p>
+<p>kleinwüchsigen Models auf dem Laufsteg.</p>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 2</div>
+<p class="aufgabe-instruction">Ergänzen Sie sinngemäß. Die richtigen Informationen finden Sie nur im Text.</p>
+<div class="question-item"><span class="q-num">1.</span><span class="q-text">Kleinwüchsige sind alle, die höchstens ___ sind.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">2.</span><span class="q-text">Kleinwuchs gehört zu ___.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">3.</span><span class="q-text">Häufig werden Kleinwüchsige wegen ihrer Größe ___.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">4.</span><span class="q-text">Obwohl Kleinwüchsige so groß wie Kinder sind, haben sie ___ Maße.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">5.</span><span class="q-text">Kleinwüchsige könnten ihre Kleider nähen lassen, aber das ist ___.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">6.</span><span class="q-text">Sema Gediks Firma spielt eine große Rolle bei der ___ der Kleinwüchsigen in die Gesellschaft. (6 Punkte)</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2022-Spo-1"><h4>Rešitve – Aufgabe 2</h4><div class="sol-row"><span class="sol-num">1.</span><span class="sol-ans">1,40 Meter groß NESPREJEMLJIVO:</span></div>
+<div class="sol-row"><span class="sol-num">2.</span><span class="sol-ans"> Behinderungen Liliputaner</span></div>
+<div class="sol-row"><span class="sol-num">3.</span><span class="sol-ans"> diskriminiert Attraktion, präsentieren</span></div>
+<div class="sol-row"><span class="sol-num">4.</span><span class="sol-ans"> unterschiedliche eine große</span></div>
+<div class="sol-row"><span class="sol-num">5.</span><span class="sol-ans"> (zu) teuer für reiche Leute, umsonst</span></div>
+<div class="sol-row"><span class="sol-num">6.</span><span class="sol-ans"> Integration Lage, Mode, Konfektionsgröße,</span></div></div></div>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 3</div>
+<p class="aufgabe-instruction">Beantworten Sie kurz die Fragen. Die richtigen Informationen finden Sie nur im Text.</p>
+<div class="question-item"><span class="q-num">1.</span><span class="q-text">Wo suchten Kleinwüchsige oft nach Kleidungsstücken? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">2.</span><span class="q-text">Was wollte Sema Gedik mit ihrer Modemarke erreichen? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">3.</span><span class="q-text">Was musste Sema Gedik tun, um ihre Maßtabellen zu erstellen? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">4.</span><span class="q-text">Wer hilft ihr, die Kollektion zu entwickeln? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">5.</span><span class="q-text">Wo kann man Sema Gediks Kleider kaufen? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">6.</span><span class="q-text">Wo haben Models Sema Gediks Mode zur Schau gestellt? ___ (6 Punkte) Prazna stran OBRNITE LIST.</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2022-Spo-2"><h4>Rešitve – Aufgabe 3</h4><div class="sol-row"><span class="sol-num">1.</span><span class="sol-ans"> In der Kinderabteilung. Freizeitpark, Modelabel</span></div>
+<div class="sol-row"><span class="sol-num">2.</span><span class="sol-ans"> Die benachteiligte Situation der pritlikave osebe.</span></div>
+<div class="sol-row"><span class="sol-num">3.</span><span class="sol-ans">Viele Menschen vermessen. NESPREJEMLJIVO: alles neu</span></div>
+<div class="sol-row"><span class="sol-num">4.</span><span class="sol-ans"> Ihre Kunden. Menschen</span></div>
+<div class="sol-row"><span class="sol-num">5.</span><span class="sol-ans"> Im Online-Shop.</span></div>
+<div class="sol-row"><span class="sol-num">6.</span><span class="sol-ans">Auf der Berliner Modewoche. NESPREJEMLJIVO: In Berlin, auf</span></div></div></div>
+</div>
+</div>
+
+<nav class="exam-nav">
+  <a href="2022-autumn.html">← Jesenski 2022</a>
+  <a class="next" href="2023-autumn.html">Jesenski 2023 →</a>
+</nav>
+</main>
+<script>
+// Dark mode
+(function() {
+  const saved = localStorage.getItem('theme');
+  const sys   = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const theme = saved || (sys ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+
+function toggleTheme() {
+  const root  = document.documentElement;
+  const theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+  updateThemeBtn();
+}
+
+function updateThemeBtn() {
+  const btn   = document.getElementById('theme-btn');
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+}
+
+window.addEventListener('DOMContentLoaded', updateThemeBtn);
+
+// Solutions toggle
+function toggleSol(btn) {
+  const box = btn.nextElementSibling;
+  const open = box.classList.toggle('open');
+  btn.textContent = open ? '▲ Skrij rešitve' : '▼ Pokaži rešitve';
+}
+
+// Live search for freq table
+function filterTable(inputId, tableId) {
+  const q    = document.getElementById(inputId).value.toLowerCase();
+  const rows = document.getElementById(tableId).querySelectorAll('tbody tr');
+  rows.forEach(r => { r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
+}
+</script>
+</body>
+</html>

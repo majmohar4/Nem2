@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nemščina – Splošna matura – Bralno razumevanje. Vaja in rešitve 2009–2023.">
+<title>Nemščina Matura – Jesenski izpitni rok 2013</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+/* ── Tokens ── */
+:root {
+  --bg:         #faf9f6;
+  --bg2:        #f0eeea;
+  --bg3:        #e8e5df;
+  --text:       #1a1a1a;
+  --text2:      #555;
+  --text3:      #888;
+  --accent:     #2d5a8e;
+  --accent-lt:  #4076b5;
+  --accent-bg:  #e8f0fb;
+  --border:     #d0ccc4;
+  --task-bg:    #f5efe8;
+  --task-clr:   #6b4c2a;
+  --sol-bg:     #e8f0e8;
+  --sol-border: #9bbc9b;
+  --sol-text:   #1a4a1a;
+  --card-hover: #e4e0d8;
+  --shadow:     0 1px 4px rgba(0,0,0,.08);
+  --radius:     6px;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans:  'Source Sans 3', system-ui, sans-serif;
+}
+
+/* ── Dark mode ── */
+[data-theme="dark"] {
+  --bg:         #1a1a1e;
+  --bg2:        #242428;
+  --bg3:        #2e2e34;
+  --text:       #e8e6e1;
+  --text2:      #a8a49e;
+  --text3:      #706c66;
+  --accent:     #6a9fd8;
+  --accent-lt:  #8ab8f0;
+  --accent-bg:  #1e2d3e;
+  --border:     #3a3832;
+  --task-bg:    #2a2318;
+  --task-clr:   #c8956a;
+  --sol-bg:     #1a2a1a;
+  --sol-border: #4a7a4a;
+  --sol-text:   #90cc90;
+  --card-hover: #2e2e34;
+  --shadow:     0 1px 4px rgba(0,0,0,.3);
+}
+
+/* ── Base ── */
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  transition: background .2s, color .2s;
+}
+
+/* ── Sticky header ── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+}
+
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: .55rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  flex-wrap: wrap;
+}
+
+.site-logo {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex: 1;
+  flex-wrap: wrap;
+  font-family: var(--font-sans);
+  font-size: .82rem;
+}
+
+.header-nav a {
+  color: var(--text2);
+  text-decoration: none;
+  padding: .2rem .5rem;
+  border-radius: var(--radius);
+  transition: background .15s, color .15s;
+}
+.header-nav a:hover { background: var(--bg2); color: var(--accent); }
+.header-nav .sep { color: var(--border); user-select: none; }
+.header-nav .current { color: var(--accent); font-weight: 600; }
+
+.header-actions {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+.btn-icon {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .3rem .55rem;
+  cursor: pointer;
+  font-size: .85rem;
+  color: var(--text2);
+  transition: background .15s, color .15s;
+  line-height: 1;
+  font-family: var(--font-sans);
+}
+.btn-icon:hover { background: var(--bg3); color: var(--text); }
+
+/* ── Page content ── */
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── Page title ── */
+.page-title {
+  font-family: var(--font-sans);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: .5rem;
+  margin-bottom: .4rem;
+}
+
+.page-subtitle {
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  color: var(--text2);
+  margin-bottom: 2rem;
+}
+
+/* ── Index year grid ── */
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: .7rem;
+  margin: 1.2rem 0 2.5rem;
+}
+
+.year-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .8rem 1rem;
+  font-family: var(--font-sans);
+  text-decoration: none;
+  color: var(--text);
+  transition: background .15s, border-color .15s, transform .1s;
+  display: block;
+}
+.year-card:hover {
+  background: var(--card-hover);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.year-card .yc-year    { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+.year-card .yc-session { font-size: .78rem; color: var(--text2); margin-top: .1rem; }
+.year-card .yc-badge {
+  display: inline-block;
+  font-size: .7rem;
+  background: var(--sol-bg);
+  color: var(--sol-text);
+  border: 1px solid var(--sol-border);
+  border-radius: 3px;
+  padding: .1rem .35rem;
+  margin-top: .35rem;
+}
+
+/* ── Vocab link banner ── */
+.vocab-banner {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: .8rem 1.2rem;
+  margin-bottom: 2rem;
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+.vocab-banner a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.vocab-banner a:hover { text-decoration: underline; }
+
+/* ── Exam section ── */
+.exam-section { margin-bottom: 3.5rem; }
+
+.exam-header {
+  font-family: var(--font-sans);
+  background: var(--accent);
+  color: #fff;
+  padding: .75rem 1.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+/* ── Reading text block ── */
+.text-block {
+  background: var(--bg2);
+  border-left: 4px solid var(--accent);
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 1.4rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.text-block h3 {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: .6rem;
+}
+
+.text-block p {
+  font-size: .94rem;
+  margin-bottom: .5rem;
+  color: var(--text);
+}
+.text-block p:last-child { margin-bottom: 0; }
+
+/* ── Task / Aufgabe ── */
+.aufgabe { margin-bottom: 2rem; }
+
+.aufgabe-title {
+  font-family: var(--font-sans);
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--task-clr);
+  padding: .28rem .6rem;
+  background: var(--task-bg);
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: .5rem;
+}
+
+.aufgabe-instruction {
+  font-size: .88rem;
+  font-style: italic;
+  color: var(--text2);
+  margin-bottom: .8rem;
+  line-height: 1.5;
+}
+
+/* ── Questions ── */
+.question-item {
+  margin-bottom: .7rem;
+  font-size: .93rem;
+  display: flex;
+  gap: .4rem;
+  align-items: baseline;
+}
+
+.q-num {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 1.4rem;
+  flex-shrink: 0;
+}
+
+.q-text { flex: 1; }
+
+.answer-line {
+  border-bottom: 1.5px solid var(--border);
+  min-height: 1.8rem;
+  margin: .2rem 0 .6rem 1.8rem;
+}
+
+/* ── Solutions reveal ── */
+.sol-toggle {
+  margin-top: 1rem;
+}
+
+.btn-sol {
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  font-weight: 600;
+  background: var(--sol-bg);
+  border: 1px solid var(--sol-border);
+  color: var(--sol-text);
+  padding: .4rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn-sol:hover { filter: brightness(.95); }
+
+.sol-box {
+  display: none;
+  margin-top: .8rem;
+  background: var(--sol-bg);
+  border: 1px solid var(--sol-border);
+  border-radius: var(--radius);
+  padding: .9rem 1.1rem;
+}
+.sol-box.open { display: block; }
+
+.sol-box h4 {
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--sol-text);
+  margin-bottom: .5rem;
+}
+
+.sol-row {
+  display: flex;
+  gap: .5rem;
+  font-size: .88rem;
+  margin-bottom: .3rem;
+  align-items: baseline;
+}
+.sol-num { font-weight: 700; color: var(--sol-text); min-width: 1.4rem; }
+.sol-ans { color: var(--text); }
+
+/* ── Section divider ── */
+hr.divider {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 2.5rem 0;
+}
+
+/* ── Exam navigation (prev/next) ── */
+.exam-nav {
+  display: flex;
+  gap: .5rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: .88rem;
+}
+.exam-nav a {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .5rem .9rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--accent);
+  transition: background .15s;
+}
+.exam-nav a:hover { background: var(--bg3); }
+.exam-nav .next { margin-left: auto; }
+
+/* ── Vocab / Frequency page ── */
+.freq-intro {
+  font-family: var(--font-sans);
+  font-size: .88rem;
+  color: var(--text2);
+  background: var(--bg2);
+  padding: .9rem 1.2rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.section-header {
+  font-family: var(--font-sans);
+  background: var(--accent);
+  color: #fff;
+  padding: .65rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 2rem 0 1rem;
+  border-radius: var(--radius);
+}
+
+.search-input {
+  width: 100%;
+  padding: .55rem .9rem;
+  font-family: var(--font-serif);
+  font-size: .93rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  margin-bottom: 1rem;
+  transition: border-color .15s;
+}
+.search-input:focus { outline: none; border-color: var(--accent); }
+
+.freq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+  margin-bottom: 2rem;
+}
+.freq-table th {
+  background: var(--bg2);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  padding: .45rem .7rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  position: sticky;
+  top: 48px;
+}
+.freq-table td {
+  padding: .38rem .7rem;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+.freq-table tbody tr:nth-child(even) td { background: var(--bg2); }
+.freq-table td.tc-rank { width: 2.5rem; text-align: center; color: var(--text3); font-size: .78rem; }
+.freq-table td.tc-word { width: 28%; color: var(--accent); font-weight: 600; }
+.freq-table td.tc-meaning { width: 40%; }
+.freq-table td.tc-pos { width: 18%; color: var(--text3); font-style: italic; font-size: .8rem; }
+.freq-table td.tc-freq { width: 7%; text-align: center; color: var(--text3); font-size: .8rem; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .header-inner { padding: .45rem 1rem; gap: .5rem; }
+  .page { padding: 1.2rem 1rem 3rem; }
+  .year-grid { grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+  .freq-table td.tc-pos,  .freq-table th:nth-child(4),
+  .freq-table td.tc-freq, .freq-table th:nth-child(5) { display: none; }
+  .text-block { padding: .9rem 1rem; }
+  .exam-header { font-size: .95rem; }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .page { padding: 1.5rem 1.5rem 3rem; }
+  .year-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media print {
+  .site-header, .exam-nav, .sol-toggle button, .btn-icon { display: none !important; }
+  .sol-box { display: block !important; }
+  .page { padding: 0; max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="../index.html">🇩🇪 Nemščina Matura</a>
+    <nav class="header-nav">
+      <a href="../index.html">Izpiti</a>
+      <span class="sep">·</span>
+      <a href="../frequent_words.html">Besedišče</a>
+      <span class="sep">·</span><span class="current">Jesenski izpitni rok 2013</span>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-icon" id="theme-btn" onclick="toggleTheme()" title="Preklopi temo">🌙</button>
+    </div>
+  </div>
+</header>
+<main class="page ">
+
+<h1 class="page-title">Jesenski izpitni rok 2013</h1>
+<p class="page-subtitle">Nemščina · Splošna matura · Izpitna pola 1A · Osnovna raven · Vir: RIC</p>
+
+<div class="exam-section">
+  <div class="exam-header">
+    <span>Jesenski izpitni rok 2013</span>
+  </div>
+  <div class="text-block">
+<h3>So sprechen Sie mit Ihrer Katze – Neueste Erkenntnisse lassen Sie eine völlig neue</h3>
+<p>Beziehung mit Ihrer Katze aufbauen</p>
+<p>0. „Möchtest du mit mir Ball spielen?”</p>
+<p>„Dränge mich nicht zur Eile!”</p>
+<p>„Komm mir nicht zu nahe!”</p>
+<p>„Lerne meine Sprache und sprich mit mir!”</p>
+<p>1. Wissenschaftler und Katzenforscher sind jetzt zum Schluss gekommen, dass Katzen eine</p>
+<p>eigene deutliche Sprache haben. Auch Ihre Katze spricht mit Ihnen! Das glauben Sie nicht?</p>
+<p>Wenn Sie diesen Artikel gelesen haben, werden Sie sich vielleicht belehren, dass Ihre Katze</p>
+<p>wirklich mit Ihnen spricht, nur bisher konnten Sie ihre Sprache nicht oder nur teilweise</p>
+<p>verstehen.</p>
+<p>2. Wenn Sie ein echter Katzenliebhaber sind, wollen Sie auch sicher ein echtes Gespräch mit</p>
+<p>dem kleinen Liebling führen. Hierbei wird Ihnen der neue Ratgeber „SO SPRECHEN SIE MIT</p>
+<p>IHRER KATZE” eine echte Hilfe sein. Sie werden die Ängste und Wünsche, aber auch die</p>
+<p>Freuden Ihres Lieblings langsam verstehen und so findet bald eine echte Kommunikation</p>
+<p>statt.</p>
+<p>3. Beobachten Sie doch einmal, wie Ihre Katze miaut. Sie werden feststellen, dass es rund</p>
+<p>zwanzig verschiedene Arten des Miauens gibt und jede Nuance dieser verschiedenen Töne</p>
+<p>drückt etwas anderes aus. Wissen Sie immer genau, was Ihre Katze bewegt, wenn sie den</p>
+<p>Schwanz hochstellt oder einen Buckel macht? Dies und vieles mehr sind Teilbereiche der</p>
+<p>Kommunikation, die nicht nur aus Tönen und Lauten, sondern weit mehr aus Mimik und</p>
+<p>Gestik besteht.</p>
+<p>4. Bereits im Altertum galten die Katzen als Vorboten vieler Ereignisse und heute wissen wir,</p>
+<p>dass Katzen telepathische Fähigkeiten haben. Dies wurde in zahlreichen Tests durch</p>
+<p>Experten bewiesen, wie Sie es in „SO SPRECHEN SIE MIT IHRER KATZE” nachlesen</p>
+<p>können. Haben Sie sich nicht schon oft gefragt, warum Ihre Katze:</p>
+<p> ein Gewitter Stunden vorher erkennt?</p>
+<p> schon am Vortag „weiß”, dass am Abend Besuch kommen wird?</p>
+<p> einige ihrer Bekannten mag und andere nicht?</p>
+<p>5. Sie werden Ihren Liebling nach der Lektüre „SO SPRECHEN SIE MIT IHRER KATZE” in</p>
+<p>einem neuen Licht sehen und eine echte Partnerschaft wird entstehen, die ohne das</p>
+<p>gemeinsame Verständnis gar nicht möglich sein kann. Oder wissen Sie jetzt schon, was Ihre</p>
+<p>Katze sagen will, wenn sie:</p>
+<p> die Ohren anlegt?</p>
+<p> erst einen Kreis schlägt, bevor sie sich hinlegt?</p>
+<p>6. Auch wenn Sie keine eigene Katze haben, ist der Ratgeber „SO SPRECHEN SIE MIT IHRER</p>
+<p>KATZE” wichtig für Sie. In Ihrer Nachbarschaft oder in Ihrem Bekanntenkreis gibt es mit</p>
+<p>Sicherheit eine Vielzahl von Katzen. Wissen Sie, welchen Spaß es machen kann, sich mit</p>
+<p>diesen kleinen Wesen zu unterhalten? Probieren Sie es einmal aus: „SO SPRECHEN SIE</p>
+<p>MIT IHRER KATZE” hilft Ihnen dabei. Bestellen Sie diesen genialen Ratgeber noch heute!</p>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 1</div>
+</div>
+<div class="text-block">
+<h3>Helfer in der neuen Heimat</h3>
+<p>Immer noch ziehen viele Menschen nach schnell einleben und sich wohlfühlen”, sagt</p>
+<p>Deutschland. Arbeitserlaubnis und Eva Schmidt von der Agentur Irema.</p>
+<p>Internetanschluss, Führerschein und</p>
+<p>Kindergarten, Wohnung und die Orientierung „Rund 150 Relocation-Agenturen gibt es heute</p>
+<p>in der neuen Stadt: Wer neu nach Deutschland in Deutschland. Vor zehn Jahren waren es</p>
+<p>kommt, muss vieles organisieren und viele rund 25”, weiß Helmut Berg von der</p>
+<p>Formulare ausfüllen, die er meistens nicht Europäischen Relocation-Gesellschaft:</p>
+<p>versteht. Spezielle Agenturen, die Relocation- „Unsere wichtigsten Kunden sind die</p>
+<p>Services, helfen. Personalabteilungen von großen</p>
+<p>Unternehmen.” Berg ist selbst Chef einer</p>
+<p>Wenn Caterina Lombardi eine Frage zum Agentur in Frankfurt. Auch er hat nur wenige</p>
+<p>deutschen Alltag hat, ruft sie Eva Schmidt, die Privatpersonen als Kunden.</p>
+<p>beim Relocation-Service Irema tätig ist, an.</p>
+<p>Und Fragen gibt es viele: Als die Italienerin vor Seit 2004 arbeitet Christoph Ternes mit</p>
+<p>ein paar Monaten mit ihrem Ehemann nach Relocation-Agenturen zusammen. Für ihn ist</p>
+<p>Berlin umzog, telefonierte sie jeden Tag mit wichtig: Wenn neue Mitarbeiter aus dem</p>
+<p>Eva Schmidt. In Deutschland, ihrer neuen Ausland nach Deutschland kommen, sollen sie</p>
+<p>Heimat, ist so vieles anders als in Italien! Wie den Kopf frei haben und sich ganz auf ihren</p>
+<p>funktioniert das System der Mülltrennung? Job konzentrieren können. Ternes weiß: „Auch</p>
+<p>Welchen Fernseher sollte sie kaufen, damit er die Kinder und Ehepartner müssen sich hier</p>
+<p>mit dem Kabelanschluss kompatibel ist? „Es wohlfühlen. Wenn das nicht so ist, sind neue</p>
+<p>sind oft die kleinen Dinge, die für uns neu Mitarbeiter aus dem Ausland schnell</p>
+<p>sind”, sagt die 30-jährige Lehrerin. Heute unzufrieden und demotiviert. Der Personal-</p>
+<p>braucht sie seltener Hilfe. „Aber es ist gut zu manager hat mit den Agenturen meistens gute</p>
+<p>wissen, dass ich immer anrufen kann”, sagt Erfahrungen gemacht, weil sie seiner Meinung</p>
+<p>Lombardi. nach in den letzten Jahren professioneller</p>
+<p>geworden sind. „Früher waren es oft Ein-</p>
+<p>Eva Schmidt arbeitet bei der Berliner Personen-Agenturen. Heute werden die</p>
+<p>Relocation-Agentur Irema. Gerade Agenturen Agentur-Mitarbeiter zu zertifizierten Beratern</p>
+<p>wie Irema begleiten ausländische Arbeiter bei ausgebildet und das ist positiv”, sagt Ternes.</p>
+<p>ihren ersten Schritten im neuen Land: Sie</p>
+<p>helfen bei der Wohnungssuche, melden Strom, Auch Caterina Lombardi ist mit dem</p>
+<p>Wasser, Telefon, Internet und das Relocation-Service, den die Firma ihres</p>
+<p>Kabelfernsehen an, kümmern sich um die Ehemannes für sie bezahlt hat, zufrieden.</p>
+<p>Anmeldung beim Einwohneranmeldeamt und Gefreut hat sie sich auch über ein kleines</p>
+<p>um die Aufenthaltserlaubnis. Sie gehen mit Extra: „Neulich hat mich die Beraterin zu einem</p>
+<p>ihren Kunden zur Bank, helfen ihnen bei der Treffen mit anderen Ehefrauen mitgenommen,</p>
+<p>Suche nach der richtigen Schule für die Kinder die mit ihren Männern neu nach Deutschland</p>
+<p>und zeigen ihnen, wo man was einkaufen gekommen waren. Das war sehr nett und ich</p>
+<p>kann. Auch interkulturelle Trainings, habe sofort interessante Menschen getroffen.</p>
+<p>mehrsprachige Ärzte und Babysitter können</p>
+<p>diese Spezialisten organisieren. „Es geht uns</p>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 2</div>
+<p class="aufgabe-instruction">Entscheiden Sie, ob folgende Behauptungen richtig (R) oder falsch (F) sind, und markieren Sie
+jeweils den entsprechenden Buchstaben ().</p>
+<div class="question-item"><span class="q-num">1.</span><span class="q-text">Wer neu nach Deutschland kommt, ist sich selbst überlassen.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">2.</span><span class="q-text">Caterina lebt seit ihrer Kindheit in Berlin.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">3.</span><span class="q-text">Eva Schmidt hilft den Einwanderern die wichtigsten Dokumente zu besorgen.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">4.</span><span class="q-text">In Deutschland gibt es immer weniger Relocation-Agenturen.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">5.</span><span class="q-text">Die meisten Kunden von Bergs Agentur sind Privatpersonen.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">6.</span><span class="q-text">Ternes will, dass die Ausländer genug Zeit und Energie für ihre Arbeit haben. (6 tock)</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2013-Jes-1"><h4>Rešitve – Aufgabe 2</h4><div class="sol-row"><span class="sol-num">1.</span><span class="sol-ans">F</span></div>
+<div class="sol-row"><span class="sol-num">2.</span><span class="sol-ans">F</span></div>
+<div class="sol-row"><span class="sol-num">3.</span><span class="sol-ans">R</span></div>
+<div class="sol-row"><span class="sol-num">4.</span><span class="sol-ans">F</span></div>
+<div class="sol-row"><span class="sol-num">5.</span><span class="sol-ans">F</span></div>
+<div class="sol-row"><span class="sol-num">6.</span><span class="sol-ans">R</span></div></div></div>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 3</div>
+<p class="aufgabe-instruction">Beantworten Sie kurz die folgenden Fragen. Die richtigen Lösungen finden Sie nur im Text.</p>
+<div class="question-item"><span class="q-num">1.</span><span class="q-text">Wann kam Caterina nach Deutschland?</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">2.</span><span class="q-text">Was gibt Caterina heute ein gutes Gefühl, wenn sie an Hilfe denkt?</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">3.</span><span class="q-text">Was ist das Hauptziel der Agentur Irema?</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">4.</span><span class="q-text">Wo bekommen die Relocation-Agenturen die meisten Kontakte?</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">5.</span><span class="q-text">Wie reagieren ausländische Arbeiter, wenn sich ihre Familien in Deutschland nicht wohlfühlen?</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">6.</span><span class="q-text">Warum sind die Agenturen professioneller geworden?</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2013-Jes-2"><h4>Rešitve – Aufgabe 3</h4><div class="sol-row"><span class="sol-num">1.</span><span class="sol-ans">vor ein paar Monaten</span></div>
+<div class="sol-row"><span class="sol-num">2.</span><span class="sol-ans">Dass sie immer anrufen kann.</span></div>
+<div class="sol-row"><span class="sol-num">3.</span><span class="sol-ans">Dass sich die Leute schnell einleben.</span></div>
+<div class="sol-row"><span class="sol-num">4.</span><span class="sol-ans">(in Personalabteilungen) in großen</span></div>
+<div class="sol-row"><span class="sol-num">5.</span><span class="sol-ans">Sie sind unzufreiden und demotiviert.</span></div>
+<div class="sol-row"><span class="sol-num">6.</span><span class="sol-ans">Weil ihre Mitarbeiter ausgebildet werden.</span></div></div></div>
+</div>
+</div>
+
+<nav class="exam-nav">
+  <a href="2012-spring.html">← Spomladanski 2012</a>
+  <a class="next" href="2013-spring.html">Spomladanski 2013 →</a>
+</nav>
+</main>
+<script>
+// Dark mode
+(function() {
+  const saved = localStorage.getItem('theme');
+  const sys   = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const theme = saved || (sys ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+
+function toggleTheme() {
+  const root  = document.documentElement;
+  const theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+  updateThemeBtn();
+}
+
+function updateThemeBtn() {
+  const btn   = document.getElementById('theme-btn');
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+}
+
+window.addEventListener('DOMContentLoaded', updateThemeBtn);
+
+// Solutions toggle
+function toggleSol(btn) {
+  const box = btn.nextElementSibling;
+  const open = box.classList.toggle('open');
+  btn.textContent = open ? '▲ Skrij rešitve' : '▼ Pokaži rešitve';
+}
+
+// Live search for freq table
+function filterTable(inputId, tableId) {
+  const q    = document.getElementById(inputId).value.toLowerCase();
+  const rows = document.getElementById(tableId).querySelectorAll('tbody tr');
+  rows.forEach(r => { r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
+}
+</script>
+</body>
+</html>

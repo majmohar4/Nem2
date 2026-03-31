@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nemščina – Splošna matura – Bralno razumevanje. Vaja in rešitve 2009–2023.">
+<title>Nemščina Matura – Spomladanski izpitni rok 2017</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+/* ── Tokens ── */
+:root {
+  --bg:         #faf9f6;
+  --bg2:        #f0eeea;
+  --bg3:        #e8e5df;
+  --text:       #1a1a1a;
+  --text2:      #555;
+  --text3:      #888;
+  --accent:     #2d5a8e;
+  --accent-lt:  #4076b5;
+  --accent-bg:  #e8f0fb;
+  --border:     #d0ccc4;
+  --task-bg:    #f5efe8;
+  --task-clr:   #6b4c2a;
+  --sol-bg:     #e8f0e8;
+  --sol-border: #9bbc9b;
+  --sol-text:   #1a4a1a;
+  --card-hover: #e4e0d8;
+  --shadow:     0 1px 4px rgba(0,0,0,.08);
+  --radius:     6px;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans:  'Source Sans 3', system-ui, sans-serif;
+}
+
+/* ── Dark mode ── */
+[data-theme="dark"] {
+  --bg:         #1a1a1e;
+  --bg2:        #242428;
+  --bg3:        #2e2e34;
+  --text:       #e8e6e1;
+  --text2:      #a8a49e;
+  --text3:      #706c66;
+  --accent:     #6a9fd8;
+  --accent-lt:  #8ab8f0;
+  --accent-bg:  #1e2d3e;
+  --border:     #3a3832;
+  --task-bg:    #2a2318;
+  --task-clr:   #c8956a;
+  --sol-bg:     #1a2a1a;
+  --sol-border: #4a7a4a;
+  --sol-text:   #90cc90;
+  --card-hover: #2e2e34;
+  --shadow:     0 1px 4px rgba(0,0,0,.3);
+}
+
+/* ── Base ── */
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  transition: background .2s, color .2s;
+}
+
+/* ── Sticky header ── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+}
+
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: .55rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  flex-wrap: wrap;
+}
+
+.site-logo {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex: 1;
+  flex-wrap: wrap;
+  font-family: var(--font-sans);
+  font-size: .82rem;
+}
+
+.header-nav a {
+  color: var(--text2);
+  text-decoration: none;
+  padding: .2rem .5rem;
+  border-radius: var(--radius);
+  transition: background .15s, color .15s;
+}
+.header-nav a:hover { background: var(--bg2); color: var(--accent); }
+.header-nav .sep { color: var(--border); user-select: none; }
+.header-nav .current { color: var(--accent); font-weight: 600; }
+
+.header-actions {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+.btn-icon {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .3rem .55rem;
+  cursor: pointer;
+  font-size: .85rem;
+  color: var(--text2);
+  transition: background .15s, color .15s;
+  line-height: 1;
+  font-family: var(--font-sans);
+}
+.btn-icon:hover { background: var(--bg3); color: var(--text); }
+
+/* ── Page content ── */
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── Page title ── */
+.page-title {
+  font-family: var(--font-sans);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: .5rem;
+  margin-bottom: .4rem;
+}
+
+.page-subtitle {
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  color: var(--text2);
+  margin-bottom: 2rem;
+}
+
+/* ── Index year grid ── */
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: .7rem;
+  margin: 1.2rem 0 2.5rem;
+}
+
+.year-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .8rem 1rem;
+  font-family: var(--font-sans);
+  text-decoration: none;
+  color: var(--text);
+  transition: background .15s, border-color .15s, transform .1s;
+  display: block;
+}
+.year-card:hover {
+  background: var(--card-hover);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.year-card .yc-year    { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+.year-card .yc-session { font-size: .78rem; color: var(--text2); margin-top: .1rem; }
+.year-card .yc-badge {
+  display: inline-block;
+  font-size: .7rem;
+  background: var(--sol-bg);
+  color: var(--sol-text);
+  border: 1px solid var(--sol-border);
+  border-radius: 3px;
+  padding: .1rem .35rem;
+  margin-top: .35rem;
+}
+
+/* ── Vocab link banner ── */
+.vocab-banner {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: .8rem 1.2rem;
+  margin-bottom: 2rem;
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+.vocab-banner a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.vocab-banner a:hover { text-decoration: underline; }
+
+/* ── Exam section ── */
+.exam-section { margin-bottom: 3.5rem; }
+
+.exam-header {
+  font-family: var(--font-sans);
+  background: var(--accent);
+  color: #fff;
+  padding: .75rem 1.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+/* ── Reading text block ── */
+.text-block {
+  background: var(--bg2);
+  border-left: 4px solid var(--accent);
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 1.4rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.text-block h3 {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: .6rem;
+}
+
+.text-block p {
+  font-size: .94rem;
+  margin-bottom: .5rem;
+  color: var(--text);
+}
+.text-block p:last-child { margin-bottom: 0; }
+
+/* ── Task / Aufgabe ── */
+.aufgabe { margin-bottom: 2rem; }
+
+.aufgabe-title {
+  font-family: var(--font-sans);
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--task-clr);
+  padding: .28rem .6rem;
+  background: var(--task-bg);
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: .5rem;
+}
+
+.aufgabe-instruction {
+  font-size: .88rem;
+  font-style: italic;
+  color: var(--text2);
+  margin-bottom: .8rem;
+  line-height: 1.5;
+}
+
+/* ── Questions ── */
+.question-item {
+  margin-bottom: .7rem;
+  font-size: .93rem;
+  display: flex;
+  gap: .4rem;
+  align-items: baseline;
+}
+
+.q-num {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 1.4rem;
+  flex-shrink: 0;
+}
+
+.q-text { flex: 1; }
+
+.answer-line {
+  border-bottom: 1.5px solid var(--border);
+  min-height: 1.8rem;
+  margin: .2rem 0 .6rem 1.8rem;
+}
+
+/* ── Solutions reveal ── */
+.sol-toggle {
+  margin-top: 1rem;
+}
+
+.btn-sol {
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  font-weight: 600;
+  background: var(--sol-bg);
+  border: 1px solid var(--sol-border);
+  color: var(--sol-text);
+  padding: .4rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn-sol:hover { filter: brightness(.95); }
+
+.sol-box {
+  display: none;
+  margin-top: .8rem;
+  background: var(--sol-bg);
+  border: 1px solid var(--sol-border);
+  border-radius: var(--radius);
+  padding: .9rem 1.1rem;
+}
+.sol-box.open { display: block; }
+
+.sol-box h4 {
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--sol-text);
+  margin-bottom: .5rem;
+}
+
+.sol-row {
+  display: flex;
+  gap: .5rem;
+  font-size: .88rem;
+  margin-bottom: .3rem;
+  align-items: baseline;
+}
+.sol-num { font-weight: 700; color: var(--sol-text); min-width: 1.4rem; }
+.sol-ans { color: var(--text); }
+
+/* ── Section divider ── */
+hr.divider {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 2.5rem 0;
+}
+
+/* ── Exam navigation (prev/next) ── */
+.exam-nav {
+  display: flex;
+  gap: .5rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: .88rem;
+}
+.exam-nav a {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .5rem .9rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--accent);
+  transition: background .15s;
+}
+.exam-nav a:hover { background: var(--bg3); }
+.exam-nav .next { margin-left: auto; }
+
+/* ── Vocab / Frequency page ── */
+.freq-intro {
+  font-family: var(--font-sans);
+  font-size: .88rem;
+  color: var(--text2);
+  background: var(--bg2);
+  padding: .9rem 1.2rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.section-header {
+  font-family: var(--font-sans);
+  background: var(--accent);
+  color: #fff;
+  padding: .65rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 2rem 0 1rem;
+  border-radius: var(--radius);
+}
+
+.search-input {
+  width: 100%;
+  padding: .55rem .9rem;
+  font-family: var(--font-serif);
+  font-size: .93rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  margin-bottom: 1rem;
+  transition: border-color .15s;
+}
+.search-input:focus { outline: none; border-color: var(--accent); }
+
+.freq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+  margin-bottom: 2rem;
+}
+.freq-table th {
+  background: var(--bg2);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  padding: .45rem .7rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  position: sticky;
+  top: 48px;
+}
+.freq-table td {
+  padding: .38rem .7rem;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+.freq-table tbody tr:nth-child(even) td { background: var(--bg2); }
+.freq-table td.tc-rank { width: 2.5rem; text-align: center; color: var(--text3); font-size: .78rem; }
+.freq-table td.tc-word { width: 28%; color: var(--accent); font-weight: 600; }
+.freq-table td.tc-meaning { width: 40%; }
+.freq-table td.tc-pos { width: 18%; color: var(--text3); font-style: italic; font-size: .8rem; }
+.freq-table td.tc-freq { width: 7%; text-align: center; color: var(--text3); font-size: .8rem; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .header-inner { padding: .45rem 1rem; gap: .5rem; }
+  .page { padding: 1.2rem 1rem 3rem; }
+  .year-grid { grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+  .freq-table td.tc-pos,  .freq-table th:nth-child(4),
+  .freq-table td.tc-freq, .freq-table th:nth-child(5) { display: none; }
+  .text-block { padding: .9rem 1rem; }
+  .exam-header { font-size: .95rem; }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .page { padding: 1.5rem 1.5rem 3rem; }
+  .year-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media print {
+  .site-header, .exam-nav, .sol-toggle button, .btn-icon { display: none !important; }
+  .sol-box { display: block !important; }
+  .page { padding: 0; max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="../index.html">🇩🇪 Nemščina Matura</a>
+    <nav class="header-nav">
+      <a href="../index.html">Izpiti</a>
+      <span class="sep">·</span>
+      <a href="../frequent_words.html">Besedišče</a>
+      <span class="sep">·</span><span class="current">Spomladanski izpitni rok 2017</span>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-icon" id="theme-btn" onclick="toggleTheme()" title="Preklopi temo">🌙</button>
+    </div>
+  </div>
+</header>
+<main class="page ">
+
+<h1 class="page-title">Spomladanski izpitni rok 2017</h1>
+<p class="page-subtitle">Nemščina · Splošna matura · Izpitna pola 1A · Osnovna raven · Vir: RIC</p>
+
+<div class="exam-section">
+  <div class="exam-header">
+    <span>Spomladanski izpitni rok 2017</span>
+  </div>
+  <div class="text-block">
+<h3>Der Wille zur Liebe – Singles sind auf der Suche nach romantischer Liebe – dabei führt der Weg</h3>
+<p>zum Beziehungsglück auch über andere Wege, berichtet Nicole Erdmann.</p>
+<p>Sarah war sieben Jahre Single. Im Sommer 2010 lernt sie bei der Arbeit Felix kennen, einen der</p>
+<p>„nettesten Menschen der Welt“, wie sie bald von ihm sagt, aber Interesse an ihm als Mann hat sie</p>
+<p>nicht. Optisch ist er nicht ihr Typ, außerdem ist er ziemlich klein, sie hat andere Vorstellungen. Doch</p>
+<p>sie arbeiten über Wochen zusammen, er zeigt irgendwann ziemlich deutlich sein Interesse an ihr, sie</p>
+<p>sind sich einig über zentrale Fragen, haben die gleichen Ziele, den gleichen Humor. Sarah mag Felix</p>
+<p>– und als er sie irgendwann küsst, findet sie es okay.</p>
+<p>Ein paar Wochen später werden sie ein Paar – es ist unkompliziert mit ihm, er ist zuverlässig, sie</p>
+<p>verstehen sich. „Ich war so lange Single“, sagt Sarah, „und ich dachte mir einfach: Es stört mich nichts</p>
+<p>Gravierendes, wir verstehen uns so gut, ich sollte das jetzt einfach mal machen.“ Und bis heute hat</p>
+<p>sie es nicht bereut, im Gegenteil: Sarah ist sehr glücklich mit Felix, sie hat ihn in Sachen Zuneigung</p>
+<p>inzwischen eingeholt.</p>
+<p>Aber darf eine Beziehung so anfangen? So nüchtern, überlegt, ohne Schmetterlinge-im-Bauch-</p>
+<p>Moment? Ja. Sie darf nicht nur – sie hat sogar die größeren Erfolgsaussichten als Liebe, die auf</p>
+<p>romantischer Verliebtheit gründet. Und ist die Chance für die vielen Singles, die regelmäßig an ihren</p>
+<p>zu hohen Ansprüchen und Vorstellungen davon scheitern, wie eine vermeintlich perfekte Liebe zu sein</p>
+<p>hat: „Eine warmherzige Zuneigung reicht für eine glückliche Beziehung völlig aus“, sagt</p>
+<p>Paartherapeutin Ingrid Strobel. „Rauschhaftes Verliebtsein bildet nicht die Basis für eine langfristige</p>
+<p>Partnerschaft.“ Viel wichtiger seien gemeinsame Ziele, ähnliche Werte und Moralvorstellungen.</p>
+<p>Die Vernunft. Die braucht man, um sich auf eine Beziehung mit jemandem einzulassen, die kein</p>
+<p>wohliges Sehnen hervorruft. Genau dieser Perspektivwechsel von der Romantik zur Realität kann sich</p>
+<p>lohnen. Vom Paar- und Psychotherapeuten Arnold Retzer stammt die vor fünf Jahren erschienene</p>
+<p>und viel diskutierte „Streitschrift für mehr Realismus in der Liebe“. In „Lob der Vernunftehe“ konstatiert</p>
+<p>er: Vernünftige Vorstellungen, Erwartungen und Verhaltensweisen führen zu einer guten ehelichen</p>
+<p>Lebensqualität.“ Und die ist es nämlich, die uns dauerhaft glücklich macht und erfüllt. Nicht das</p>
+<p>wahnsinnig aufregende Auf und Ab, das Gefühlskarussell aus Enttäuschungen und Höhenflügen – so</p>
+<p>spannend das auch sein mag. Nein, der Schlüssel zum Liebesglück heißt Vernunft –, weil, wie Arnold</p>
+<p>Retzer sagt, eine Vernunftbeziehung „realistisch, lebbar und erfolgreich ist“.</p>
+<p>Doch ist es die romantische Liebe, die erotische Anziehung, die in den Medien wie auch</p>
+<p>gesellschaftlich gefeiert wird. Die FAZ nannte den Mythos von der romantischen Liebe gar den</p>
+<p>„Leitstern unserer Zeit“, eine „Pseudoreligion“ – was nicht übertrieben ist. Prominente wie</p>
+<p>Nichtprominente inszenieren ihre Hochzeiten bis zur Perfektion, lassen sich für ihre Liebe bewundern</p>
+<p>und tragen sie zur Schau. Denn Romantik läuft gut: Die VOX-Sendung „4 Hochzeiten und eine</p>
+<p>Traumreise“ etwa erreicht zweitstellige Marktanteile der jungen Zielgruppe. Dennoch, der Psychiater</p>
+<p>M. Scott Peck konstatiert: „Wahre Liebe ist ein Akt der Willens, nicht der Emotion. Wer sich bewusst</p>
+<p>entscheidet, zu lieben, liebt wirklich.“</p>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 1</div>
+<p class="aufgabe-instruction">Entscheiden Sie, ob folgende Behauptungen richtig (R) oder falsch (F) sind, und markieren Sie
+jeweils den entsprechenden Buchstaben.</p>
+<div class="question-item"><span class="q-num">1.</span><span class="q-text">Sarah ist von Anfang an fasziniert davon, wie gut Felix aussieht.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">2.</span><span class="q-text">Felix lässt seine Gefühle für Sarah nicht gleich erkennen.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">3.</span><span class="q-text">Bald nachdem sie ein Paar werden, beginnen die ersten Probleme.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">4.</span><span class="q-text">Ingrid Strobel meint, dass eine stabile Partnerschaft die große Liebe braucht.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">5.</span><span class="q-text">Für die „Streitschrift für mehr Realismus in der Liebe zeigte man viel Interesse.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">6.</span><span class="q-text">Wer sagt, dass die große Liebe zu einer neuen Religion wurde, überrtreibt. (6 Punkte)</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2017-Spo-0"><h4>Rešitve – Aufgabe 1</h4><div class="sol-row"><span class="sol-num">1.</span><span class="sol-ans">F</span></div>
+<div class="sol-row"><span class="sol-num">2.</span><span class="sol-ans">R</span></div>
+<div class="sol-row"><span class="sol-num">3.</span><span class="sol-ans">F</span></div>
+<div class="sol-row"><span class="sol-num">4.</span><span class="sol-ans">F</span></div>
+<div class="sol-row"><span class="sol-num">5.</span><span class="sol-ans">R</span></div>
+<div class="sol-row"><span class="sol-num">6.</span><span class="sol-ans">F</span></div></div></div>
+</div>
+<div class="text-block">
+<h3>Die Begeisterung für Fenster – Die Autorin Hatice Akyün wurde 1969 in der Türkei geboren und kam</h3>
+<p>1972 mit ihrer Familie nach Deutschland. Als freie Journalistin und</p>
+<p>Schriftstellerin lebt sie heute in Berlin. Dieser Text ist aus ihrem Buch</p>
+<p>Verfluchte anatolische Bergziegenkacke, in dem sie mit viel Ironie und</p>
+<p>Witz über den deutsch-türkischen Alltag erzählt.</p>
+<p>Mein Vater pflegt eine tiefe Liebe zu doppelverglasten Fenstern. Mit dieser Begeisterung steht er nicht</p>
+<p>alleine da. Bundeskanzlerin Angela Merkel antwortet auf die Frage, welche Empfindungen</p>
+<p>Deutschland in ihr weckt: „Kein anderes Land kann so schöne Fenster bauen.“ Als mein Vater in</p>
+<p>unserem alten Haus in Duisburg die ersten Doppelglasfenster einsetzen ließ, musste jeder einmal</p>
+<p>seiner Demonstration für die Spitzenqualität zuhören und zusehen. Er öffnete die Fenster und fragte:</p>
+<p>„Hörst du das?“ Dann schloss er es. „Hörst du das? Nix hörst du. Dann machte er es noch einmal auf</p>
+<p>und zu und strahlte übers ganze Gesicht. Als jeder in der Familie und auch die Nachbarn überzeugt</p>
+<p>worden waren, dass ein Leben ohne doppelverglaste Fenster grauenvoll ist, durfte meine Mutter</p>
+<p>endlich die praktischen Fenster mit schweren, dekorativen Stoffen verhängen.</p>
+<p>In meiner Kindheit war die Lieblingsantwort meines Vaters auf alle Fragen und Wünsche: „Wenn wir</p>
+<p>erst ein Haus in der Türkei haben ...“ Meine Geschwister und ich konnten die Sehnsucht nicht ganz</p>
+<p>nachvollziehen, lieber hätten wir zu Hause in Duisburg ein richtiges Badezimmer gehabt statt einer</p>
+<p>provisorischen Dusche. Wenn Reparaturen im Haus anstanden, überlegte mein Vater genau, ob es</p>
+<p>sich noch lohnen würde, das zu richten.</p>
+<p>Eine der größten Schnittmengen zwischen Deutschen und Türken ist, dass sie leidenschaftliche</p>
+<p>Handwerker sind. Die Bastelstunde am Wochenende, das Zusammentragen von Baumaterial und der</p>
+<p>notwendigen Werkzeuge ist für meinen Vater zur Berufung geworden. Seit ich denken kann, wünscht</p>
+<p>sich mein Vater einen Ingenieur als Schwiegersohn. Monatelang hat er versucht, mich mit einem</p>
+<p>entfernten Verwandten zu verkuppeln, der in München Maschinenbau studiert. Er fände es sehr</p>
+<p>praktisch, einen Ingenieur in der Familie zu haben, der ihm bei Reparaturen zur Hand gehen könnte.</p>
+<p>Doch bisher reichte es bei seinen Schwiegersöhnen nur für einen Automechaniker, einen</p>
+<p>Betriebsleiter und einen türkischen Beamten. So sucht er den fachlichen Austausch in diversen</p>
+<p>Baumärkten rund um Duisburg und hat ein Thema gefunden, über das er jederzeit mit</p>
+<p>Hobbyhandwerkern kommunizieren kann. Manchmal in seiner Muttersprache und manchmal mit</p>
+<p>Händen und Lauten, wenn er versucht, dem Baumarktverkäufer seine neueste Entdeckung zu</p>
+<p>erklären.</p>
+<p>Übrigens hat sich viel getan in den letzten Jahren, zumindest bei meinen Eltern. Sie haben das kleine</p>
+<p>Zechenhaus gekauft und jede Diele, jede Stromleitung erneuert. Meine Mutter hat sogar ihre</p>
+<p>schweren Teppiche gegen Parkett ausgetauscht. Das Badezimmer ist längst hochmodern mit allen</p>
+<p>Annehmlichkeiten von der Dusche bis zur runden Badewanne. Mein Vater zeigt bei jedem seiner</p>
+<p>Besuche stolz, was er für Verbesserungen in seinem Haus eingebaut hat. Wie herrlich hätte doch</p>
+<p>meine Kindheit sein können, wenn es die Baumärkte schon früher gegeben hätte.</p>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 2</div>
+<p class="aufgabe-instruction">Beantworten Sie kurz die folgenden Fragen. Die richtigen Lösungen finden Sie nur im Text.</p>
+<div class="question-item"><span class="q-num">1.</span><span class="q-text">Was haben der Vater der Autorin und die Bundeskanzlerin gemeinsam? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">2.</span><span class="q-text">Wie waren die Vorhänge an den Fenstern? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">3.</span><span class="q-text">Welchen Wunsch des Vaters konnten die Kinder nur schwer verstehen? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">4.</span><span class="q-text">Was haben die Deutschen und die Türken gemeinsam? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">5.</span><span class="q-text">Warum wünschte sich der Vater einen Schwiegersohn mit Vorliebe für Technik? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">6.</span><span class="q-text">Was hätte nach Meinung der Autorin ihre Kindheit verbessern können? ___ (6 Punkte)</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2017-Spo-1"><h4>Rešitve – Aufgabe 2</h4><div class="sol-row"><span class="sol-num">1.</span><span class="sol-ans"> Die Liebe zu (doppelverglasten) Fenstern.  Sie sind aus Deutschland.</span></div>
+<div class="sol-row"><span class="sol-num">2.</span><span class="sol-ans"> Schwer und dekorativ. schwer in dekorativ.</span></div>
+<div class="sol-row"><span class="sol-num">3.</span><span class="sol-ans"> Die Sehnsucht nach einem Haus in der  Umzug in die Türkei.</span></div>
+<div class="sol-row"><span class="sol-num">4.</span><span class="sol-ans">Sie sind leidenschaftliche Handwerker. NESPREJEMLJIVO:</span></div>
+<div class="sol-row"><span class="sol-num">5.</span><span class="sol-ans"> Er könnte ihm bei Reparaturen helfen.  Es ist praktisch.</span></div>
+<div class="sol-row"><span class="sol-num">6.</span><span class="sol-ans"> Baumärkte.</span></div></div></div>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 3</div>
+<p class="aufgabe-instruction">Ergänzen Sie die Sätze. Die richtigen Lösungen finden Sie nur im Text.</p>
+<div class="question-item"><span class="q-num">1.</span><span class="q-text">Der Vater wollte die Besucher von der ___ der Doppelglasfenster überzeugen.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">2.</span><span class="q-text">Als der Vater die Fenster öffnete und schloss, hörten die Besucher ___.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">3.</span><span class="q-text">Als die Kinder klein waren, träumten sie von ___.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">4.</span><span class="q-text">Der Vater war nie sicher, ob sich die Ausbesserungen am Haus ___ würden.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">5.</span><span class="q-text">In den Baumärkten kommunizierte der Vater sowohl auf Türkisch als auch ___.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">6.</span><span class="q-text">Die Eltern haben das Haus, das sie jetzt besitzen, ganz ___. (6 Punkte) Prazna stran OBRNITE LIST.</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2017-Spo-2"><h4>Rešitve – Aufgabe 3</h4><div class="sol-row"><span class="sol-num">1.</span><span class="sol-ans"> Qualität</span></div>
+<div class="sol-row"><span class="sol-num">2.</span><span class="sol-ans"> nichts  nicht</span></div>
+<div class="sol-row"><span class="sol-num">3.</span><span class="sol-ans">einem (richtigen) Badezimmer</span></div>
+<div class="sol-row"><span class="sol-num">4.</span><span class="sol-ans">lohnen</span></div>
+<div class="sol-row"><span class="sol-num">5.</span><span class="sol-ans">mit Händen und Lauten NESPREJEMLJIVO:</span></div>
+<div class="sol-row"><span class="sol-num">6.</span><span class="sol-ans"> erneuert  gern</span></div></div></div>
+</div>
+</div>
+
+<nav class="exam-nav">
+  <a href="2017-autumn.html">← Jesenski 2017</a>
+  <a class="next" href="2018-autumn.html">Jesenski 2018 →</a>
+</nav>
+</main>
+<script>
+// Dark mode
+(function() {
+  const saved = localStorage.getItem('theme');
+  const sys   = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const theme = saved || (sys ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+
+function toggleTheme() {
+  const root  = document.documentElement;
+  const theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+  updateThemeBtn();
+}
+
+function updateThemeBtn() {
+  const btn   = document.getElementById('theme-btn');
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+}
+
+window.addEventListener('DOMContentLoaded', updateThemeBtn);
+
+// Solutions toggle
+function toggleSol(btn) {
+  const box = btn.nextElementSibling;
+  const open = box.classList.toggle('open');
+  btn.textContent = open ? '▲ Skrij rešitve' : '▼ Pokaži rešitve';
+}
+
+// Live search for freq table
+function filterTable(inputId, tableId) {
+  const q    = document.getElementById(inputId).value.toLowerCase();
+  const rows = document.getElementById(tableId).querySelectorAll('tbody tr');
+  rows.forEach(r => { r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nemščina – Splošna matura – Bralno razumevanje. Vaja in rešitve 2009–2023.">
+<title>Nemščina Matura – Jesenski izpitni rok 2009</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+/* ── Tokens ── */
+:root {
+  --bg:         #faf9f6;
+  --bg2:        #f0eeea;
+  --bg3:        #e8e5df;
+  --text:       #1a1a1a;
+  --text2:      #555;
+  --text3:      #888;
+  --accent:     #2d5a8e;
+  --accent-lt:  #4076b5;
+  --accent-bg:  #e8f0fb;
+  --border:     #d0ccc4;
+  --task-bg:    #f5efe8;
+  --task-clr:   #6b4c2a;
+  --sol-bg:     #e8f0e8;
+  --sol-border: #9bbc9b;
+  --sol-text:   #1a4a1a;
+  --card-hover: #e4e0d8;
+  --shadow:     0 1px 4px rgba(0,0,0,.08);
+  --radius:     6px;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans:  'Source Sans 3', system-ui, sans-serif;
+}
+
+/* ── Dark mode ── */
+[data-theme="dark"] {
+  --bg:         #1a1a1e;
+  --bg2:        #242428;
+  --bg3:        #2e2e34;
+  --text:       #e8e6e1;
+  --text2:      #a8a49e;
+  --text3:      #706c66;
+  --accent:     #6a9fd8;
+  --accent-lt:  #8ab8f0;
+  --accent-bg:  #1e2d3e;
+  --border:     #3a3832;
+  --task-bg:    #2a2318;
+  --task-clr:   #c8956a;
+  --sol-bg:     #1a2a1a;
+  --sol-border: #4a7a4a;
+  --sol-text:   #90cc90;
+  --card-hover: #2e2e34;
+  --shadow:     0 1px 4px rgba(0,0,0,.3);
+}
+
+/* ── Base ── */
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  transition: background .2s, color .2s;
+}
+
+/* ── Sticky header ── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+}
+
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: .55rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  flex-wrap: wrap;
+}
+
+.site-logo {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex: 1;
+  flex-wrap: wrap;
+  font-family: var(--font-sans);
+  font-size: .82rem;
+}
+
+.header-nav a {
+  color: var(--text2);
+  text-decoration: none;
+  padding: .2rem .5rem;
+  border-radius: var(--radius);
+  transition: background .15s, color .15s;
+}
+.header-nav a:hover { background: var(--bg2); color: var(--accent); }
+.header-nav .sep { color: var(--border); user-select: none; }
+.header-nav .current { color: var(--accent); font-weight: 600; }
+
+.header-actions {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+.btn-icon {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .3rem .55rem;
+  cursor: pointer;
+  font-size: .85rem;
+  color: var(--text2);
+  transition: background .15s, color .15s;
+  line-height: 1;
+  font-family: var(--font-sans);
+}
+.btn-icon:hover { background: var(--bg3); color: var(--text); }
+
+/* ── Page content ── */
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── Page title ── */
+.page-title {
+  font-family: var(--font-sans);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: .5rem;
+  margin-bottom: .4rem;
+}
+
+.page-subtitle {
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  color: var(--text2);
+  margin-bottom: 2rem;
+}
+
+/* ── Index year grid ── */
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: .7rem;
+  margin: 1.2rem 0 2.5rem;
+}
+
+.year-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .8rem 1rem;
+  font-family: var(--font-sans);
+  text-decoration: none;
+  color: var(--text);
+  transition: background .15s, border-color .15s, transform .1s;
+  display: block;
+}
+.year-card:hover {
+  background: var(--card-hover);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.year-card .yc-year    { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+.year-card .yc-session { font-size: .78rem; color: var(--text2); margin-top: .1rem; }
+.year-card .yc-badge {
+  display: inline-block;
+  font-size: .7rem;
+  background: var(--sol-bg);
+  color: var(--sol-text);
+  border: 1px solid var(--sol-border);
+  border-radius: 3px;
+  padding: .1rem .35rem;
+  margin-top: .35rem;
+}
+
+/* ── Vocab link banner ── */
+.vocab-banner {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: .8rem 1.2rem;
+  margin-bottom: 2rem;
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+.vocab-banner a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.vocab-banner a:hover { text-decoration: underline; }
+
+/* ── Exam section ── */
+.exam-section { margin-bottom: 3.5rem; }
+
+.exam-header {
+  font-family: var(--font-sans);
+  background: var(--accent);
+  color: #fff;
+  padding: .75rem 1.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+/* ── Reading text block ── */
+.text-block {
+  background: var(--bg2);
+  border-left: 4px solid var(--accent);
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 1.4rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.text-block h3 {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: .6rem;
+}
+
+.text-block p {
+  font-size: .94rem;
+  margin-bottom: .5rem;
+  color: var(--text);
+}
+.text-block p:last-child { margin-bottom: 0; }
+
+/* ── Task / Aufgabe ── */
+.aufgabe { margin-bottom: 2rem; }
+
+.aufgabe-title {
+  font-family: var(--font-sans);
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--task-clr);
+  padding: .28rem .6rem;
+  background: var(--task-bg);
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: .5rem;
+}
+
+.aufgabe-instruction {
+  font-size: .88rem;
+  font-style: italic;
+  color: var(--text2);
+  margin-bottom: .8rem;
+  line-height: 1.5;
+}
+
+/* ── Questions ── */
+.question-item {
+  margin-bottom: .7rem;
+  font-size: .93rem;
+  display: flex;
+  gap: .4rem;
+  align-items: baseline;
+}
+
+.q-num {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 1.4rem;
+  flex-shrink: 0;
+}
+
+.q-text { flex: 1; }
+
+.answer-line {
+  border-bottom: 1.5px solid var(--border);
+  min-height: 1.8rem;
+  margin: .2rem 0 .6rem 1.8rem;
+}
+
+/* ── Solutions reveal ── */
+.sol-toggle {
+  margin-top: 1rem;
+}
+
+.btn-sol {
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  font-weight: 600;
+  background: var(--sol-bg);
+  border: 1px solid var(--sol-border);
+  color: var(--sol-text);
+  padding: .4rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn-sol:hover { filter: brightness(.95); }
+
+.sol-box {
+  display: none;
+  margin-top: .8rem;
+  background: var(--sol-bg);
+  border: 1px solid var(--sol-border);
+  border-radius: var(--radius);
+  padding: .9rem 1.1rem;
+}
+.sol-box.open { display: block; }
+
+.sol-box h4 {
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--sol-text);
+  margin-bottom: .5rem;
+}
+
+.sol-row {
+  display: flex;
+  gap: .5rem;
+  font-size: .88rem;
+  margin-bottom: .3rem;
+  align-items: baseline;
+}
+.sol-num { font-weight: 700; color: var(--sol-text); min-width: 1.4rem; }
+.sol-ans { color: var(--text); }
+
+/* ── Section divider ── */
+hr.divider {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 2.5rem 0;
+}
+
+/* ── Exam navigation (prev/next) ── */
+.exam-nav {
+  display: flex;
+  gap: .5rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: .88rem;
+}
+.exam-nav a {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .5rem .9rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--accent);
+  transition: background .15s;
+}
+.exam-nav a:hover { background: var(--bg3); }
+.exam-nav .next { margin-left: auto; }
+
+/* ── Vocab / Frequency page ── */
+.freq-intro {
+  font-family: var(--font-sans);
+  font-size: .88rem;
+  color: var(--text2);
+  background: var(--bg2);
+  padding: .9rem 1.2rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.section-header {
+  font-family: var(--font-sans);
+  background: var(--accent);
+  color: #fff;
+  padding: .65rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 2rem 0 1rem;
+  border-radius: var(--radius);
+}
+
+.search-input {
+  width: 100%;
+  padding: .55rem .9rem;
+  font-family: var(--font-serif);
+  font-size: .93rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  margin-bottom: 1rem;
+  transition: border-color .15s;
+}
+.search-input:focus { outline: none; border-color: var(--accent); }
+
+.freq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+  margin-bottom: 2rem;
+}
+.freq-table th {
+  background: var(--bg2);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  padding: .45rem .7rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  position: sticky;
+  top: 48px;
+}
+.freq-table td {
+  padding: .38rem .7rem;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+.freq-table tbody tr:nth-child(even) td { background: var(--bg2); }
+.freq-table td.tc-rank { width: 2.5rem; text-align: center; color: var(--text3); font-size: .78rem; }
+.freq-table td.tc-word { width: 28%; color: var(--accent); font-weight: 600; }
+.freq-table td.tc-meaning { width: 40%; }
+.freq-table td.tc-pos { width: 18%; color: var(--text3); font-style: italic; font-size: .8rem; }
+.freq-table td.tc-freq { width: 7%; text-align: center; color: var(--text3); font-size: .8rem; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .header-inner { padding: .45rem 1rem; gap: .5rem; }
+  .page { padding: 1.2rem 1rem 3rem; }
+  .year-grid { grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+  .freq-table td.tc-pos,  .freq-table th:nth-child(4),
+  .freq-table td.tc-freq, .freq-table th:nth-child(5) { display: none; }
+  .text-block { padding: .9rem 1rem; }
+  .exam-header { font-size: .95rem; }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .page { padding: 1.5rem 1.5rem 3rem; }
+  .year-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media print {
+  .site-header, .exam-nav, .sol-toggle button, .btn-icon { display: none !important; }
+  .sol-box { display: block !important; }
+  .page { padding: 0; max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="../index.html">🇩🇪 Nemščina Matura</a>
+    <nav class="header-nav">
+      <a href="../index.html">Izpiti</a>
+      <span class="sep">·</span>
+      <a href="../frequent_words.html">Besedišče</a>
+      <span class="sep">·</span><span class="current">Jesenski izpitni rok 2009</span>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-icon" id="theme-btn" onclick="toggleTheme()" title="Preklopi temo">🌙</button>
+    </div>
+  </div>
+</header>
+<main class="page ">
+
+<h1 class="page-title">Jesenski izpitni rok 2009</h1>
+<p class="page-subtitle">Nemščina · Splošna matura · Izpitna pola 1A · Osnovna raven · Vir: RIC</p>
+
+<div class="exam-section">
+  <div class="exam-header">
+    <span>Jesenski izpitni rok 2009</span>
+  </div>
+  <div class="text-block">
+<h3>den folgenden Text. – AUF DEN WELLEN DES RHEINS</h3>
+<p>Eine Schiffsfahrt zur Loreley und durch die schönste</p>
+<p>Flussregion Deutschlands</p>
+<p>Kapitän Mertens fürchtet die heimtückische Jungfrau nicht. Während das Männergrüppchen vor der</p>
+<p>Kommando-Brücke wie gebannt zu ihr hochschaut, bleibt der erfahrene Bootsführer völlig gelassen.</p>
+<p>Konzentriert steuert er sein großes Schiff um den mächtigen, steil aus dem Wasser ragenden Felsen.</p>
+<p>Es kümmert den langjährigen Rhein-Kenner nicht, dass dort oben die schöne Loreley sitzen soll, die</p>
+<p>mit ihrem Gesang vorbeifahrende Schiffer ins Verderben locken will.</p>
+<p>&quot;Es gibt heute keine heiklen Stellen mehr im Rhein,&quot; sagt Manfred Mertens nüchtern. Viele seiner</p>
+<p>Passagiere indes lehnen interessiert an der Reling. Ihre Augen suchen den Fluss nach den</p>
+<p>gefährlichen Wirbelströmungen ab, die einst zahlreiche Schiffe sinken ließen. Doch bald wenden sie</p>
+<p>sich wieder der Loreley zu, der mythischen, aber weit faszinierenderen Erklärung für das Unglück</p>
+<p>vieler Bootsleute.</p>
+<p>Ruhig gleitet das weiße Schiff an dem 132 Meter hohen Felsen vorbei, weiter durch das enge Tal. Die</p>
+<p>meisten Passagiere sitzen an Deck. Sie genießen den Rundumblick auf eine der berühmtesten</p>
+<p>Landschaften Deutschlands. &quot;Vater Rhein&quot;, wie die Deutschen ihren wichtigsten Fluss liebevoll</p>
+<p>nennen, zeigt sich hier von seiner schönen Seite. Statt breit und schnurgerade durch eine Ebene –</p>
+<p>wie etwa zwischen Basel und Mainz – fließt der Strom hier in unendlichen Windungen. Immer neue</p>
+<p>Perspektiven bietend, schlängelt er sich gemächlich von Bingen bis Koblenz durch das Rheinische</p>
+<p>Schiefergebirge.</p>
+<p>Im 19. Jahrhundert besangen Dichter wie Heinrich Heine und</p>
+<p>Klemens von Brentano in Versen die Schönheit dieses</p>
+<p>legendenumwobenen Landstriches. Fast 200 Jahre später begeisterte</p>
+<p>sich die UNESCO für das Mittelrheintal, kürte es zum Welterbe.</p>
+<p>Kleine, malerische Orte mit Fachwerkhäusern säumen das schmale</p>
+<p>Ufer. Laubwälder wechseln sich mit Weinbergen ab, die im Frühjahr</p>
+<p>im zarten Grün, im Herbst in goldenen und roten Farben leuchten.</p>
+<p>Und immer wieder tauchen rechts und links an den Hängen Burgen</p>
+<p>und Burgruinen auf – auf den 65 Flusskilometern zählen wir</p>
+<p>insgesamt 21! Majestätisch thronen sie über dem Strom. Bis auf eine:</p>
+<p>Pfalzgrafenstein. Mitten im Rhein, auf einer Felseninsel, liegt sie wie</p>
+<p>ein Schiff. &quot;Sie wurde 1326 als Zollburg gebaut,&quot; erklärt eine Stimme</p>
+<p>aus dem Bord-Lautsprecher.</p>
+<p>Weiter flusswärts. Erneut schenken die Passagiere ihre Aufmerksamkeit einer Frau: Germania. Weit</p>
+<p>sichtbar steht die Dame über dem Rhein. Das als Niederwalddenkmal bekannte Standbild erinnert an</p>
+<p>die Einigung Deutschlands im Jahr 1871.</p>
+<p>Kapitän Mertens blickt unterdessen auf das darunter liegende Städtchen. Routiniert steuert er das</p>
+<p>Schiff auf Rüdesheim zu. In dem romantischen Weinort gehen die Passagiere von Bord. Sie strömen</p>
+<p>in die berühmte Drosselgasse, lassen sich in den gemütlichen Gasthäusern nieder, trinken dort ein</p>
+<p>Glas des bekannten Rheingauer Weins – und stoßen an auf die verführerische Loreley mit dem</p>
+<p>goldenen Haar.</p>
+<p>(Nach Deutsche Welten 2005)</p>
+<p>M092-251-1-1 3</p>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 1</div>
+<p class="aufgabe-instruction">Entscheiden Sie, ob folgende Behauptungen richtig (R) oder falsch (F) sind, und markieren Sie
+jeweils den entsprechenden Buchstaben.</p>
+<div class="question-item"><span class="q-num">1.</span><span class="q-text">Eine kleine Gruppe von Männern bleibt völlig gelassen. (1) R F</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">2.</span><span class="q-text">In der Vergangenheit ertranken viele Schiffer im Fluss. (1) R F</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">3.</span><span class="q-text">Zwischen Basel und Mainz fließt der Rhein in vielen Windungen. (1) R F</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">4.</span><span class="q-text">Man liest über die Schönheit dieser Landschaft in den Gedichten von H. Heine (1) und K. v. Brentano. R F</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">5.</span><span class="q-text">In den Orten am Ufer besuchen die Passagiere viele Maler. (1) R F</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">6.</span><span class="q-text">Am linken und rechten Ufer kann man Burgruinen sehen. (1) R F</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">7.</span><span class="q-text">Mitten im Rhein liegt auf einer Insel ein Schiff. (1) R F</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">8.</span><span class="q-text">In der Drosselgasse treffen die Passagiere die verführerische Loreley. (1) R F</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2009-Jes-0"><h4>Rešitve – Aufgabe 1</h4><div class="sol-row"><span class="sol-num">1.</span><span class="sol-ans">. 3. 4. 5. 6. 7. 8.</span></div></div></div>
+</div>
+<div class="text-block">
+<h3>den folgenden Text. – Warme Farben bringen die Sonne ins Haus</h3>
+<p>Kleine Veränderungen für mehr Helligkeit in dunklen Räumen</p>
+<p>Selbst wenn draußen hell die Sonne scheint, gleichen</p>
+<p>manche Wohnungen dunklen Löchern. Mal fehlt</p>
+<p>ihnen eine Sonnenseite, mal sind die Fenster zu</p>
+<p>klein, oder Bäume stehen direkt davor. Wer mehr</p>
+<p>Licht in finstere Räume bringen möchte, ohne gleich</p>
+<p>neue Fenster einzubauen, kann schon mit kleinen</p>
+<p>Veränderungen an der Einrichtung viel bewirken:</p>
+<p>Glänzende Materialien, warme Farben und Kontraste</p>
+<p>lassen Wohnungen heller erscheinen.</p>
+<p>&quot;Einige einfache Maßnahmen können dazu beitragen,</p>
+<p>dass ein Raum das natürliche Licht optimal ausnutzt,&quot;</p>
+<p>sagt Peter Kunz, Architekt und Geschäftsführer der</p>
+<p>Gestaltungsfirma D&#x27;MEK aus Berlin.</p>
+<p>&quot; Die den Fensterflächen gegenüber liegenden Wandflächen sollten möglichst hell bleiben – damit das</p>
+<p>einfallende Licht gut reflektiert wird. Auch helle Bodenflächen, etwa weiß lackierte Dielen, können die</p>
+<p>Reflexion verstärken.&quot;</p>
+<p>&quot;Generell sind helle und glänzende Oberflächenfarben besser geeignet, die Grundhelligkeit des</p>
+<p>Raumes zu erhöhen,&quot; erklärt Walter Gebhart, Architekt aus Hamburg. Ähneln sich darüber hinaus die</p>
+<p>Farben und Materialien an Wand, Decke und Boden, lässt dies die Grenzen eines Raumes</p>
+<p>verschwimmen, wie Walter Gebhart erklärt. Dadurch wirkt er großzügiger. Warme Farbtöne bewirken</p>
+<p>außerdem, dass der Raum freundlicher erscheint.</p>
+<p>Auch über die Möblierung lässt sich Einfluss auf die Helligkeit nehmen – und wieder spielt die Farbe</p>
+<p>eine Rolle. Lacke und Stoffe in hellen Farbtönen lassen Räume lichter und größer wirken. Umgekehrt</p>
+<p>sollte man dunkle Farben nur sparsam einsetzen, denn sie lassen Räume kleiner erscheinen. Auch</p>
+<p>die Art der Materialien ist entscheidend, weil es Oberflächen gibt, die Licht reflektieren oder</p>
+<p>schlucken. Auf glänzenden Lackflächen oder Glas wird Licht hingegen stärker reflektiert als auf eher</p>
+<p>dunklen Holzoberflächen. Kunststoffe seien zudem meist matter und wirkten dadurch heller als</p>
+<p>natürliche Materialien.</p>
+<p>Spiegel erzeugen Weite</p>
+<p>Dunkle Räume sollten nicht mit zu vielen Möbeln voll gestellt werden. Ein Raum wirkt um so luftiger, je</p>
+<p>weniger, kleiner und transparenter die Möbel und durch sie entstehende Schatten sind. Was die</p>
+<p>Raumkanten ablesbar macht, verkleinere den Raum optisch. So ließen Regale, die an der Wand</p>
+<p>angebracht sind und nicht auf dem Boden stehen, Räume großzügiger erscheinen. Der Fußboden</p>
+<p>endet dadurch optisch nicht schon am Möbel, sondern erst an der Wand.</p>
+<p>Durch den geschickten Einsatz von Spiegeln lässt sich zusätzliches Licht einfangen: Werden sie mit</p>
+<p>Bedacht aufgehängt, können sie die Fenster verdoppeln. Diese Tricks kann man auch bei kleinen</p>
+<p>Zimmern nutzen. Spiegel können, an der richtigen Stelle angebracht, mehr Weite erzeugen und das</p>
+<p>Licht richtig lenken.</p>
+<p>Werden Möbel und Wandfarben geschickt kombiniert,</p>
+<p>erscheint ein Raum ebenfalls heller. Um das zu erreichen,</p>
+<p>sollten sich helle Flächen und dunkle Kleinmöbel abwechseln.</p>
+<p>Durch den Kontrast kommt die Helligkeit von Pastelltönen</p>
+<p>besser zum Vorschein, erklärt Architekt Gebhart. Überhaupt</p>
+<p>müssten helle Einrichtungsgegenstände und Wände nicht</p>
+<p>weiß oder cremefarben sein. Hellgrün oder hellgelb erzielen</p>
+<p>genau denselben Effekt.</p>
+<p>Wer die Möglichkeit zu baulichen Veränderungen hat, kann seine Fenster vergrößern und dadurch</p>
+<p>mehr Licht in die Wohnung bringen. Letztlich entscheidet aber auch der architektonische Schnitt, wie</p>
+<p>effektiv das Tageslicht ausgenutzt wird. Und manchmal ist mit natürlichem Licht einfach nichts zu</p>
+<p>machen.</p>
+<p>&quot;Je tiefer der Raum, desto mehr muss man mit künstlichen Lichtquellen nachhelfen,&quot; sagt Architekt</p>
+<p>Peter Kunz.</p>
+<p>(Nach Eßlinger Zeitung, Oktober 2006)</p>
+<p>M092-251-1-1 5</p>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 2</div>
+<p class="aufgabe-instruction">Beantworten Sie kurz die folgenden Fragen. Die richtigen Lösungen finden Sie nur im Text.</p>
+<div class="question-item"><span class="q-num">9.</span><span class="q-text">Wie sehen viele Wohnungen aus? (1) ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">10.</span><span class="q-text">Welche Veränderungen lassen die Wohnung heller erscheinen? (1) ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">11.</span><span class="q-text">Warum sollten Fenstern gegenüber liegende Wände hell bleiben? (1) ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">12.</span><span class="q-text">Wodurch wirkt ein Raum freundlicher? (1) ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">13.</span><span class="q-text">Wie sollte man mit dunklen Farben umgehen? (1) ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">14.</span><span class="q-text">Wo sollten Regale angebracht werden, damit der Raum großzügiger erscheint? (1) ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">15.</span><span class="q-text">Welche hellen Farben wirken gleich wie weiß und cremefarben? (1) ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">16.</span><span class="q-text">Wann sollte man künstliche Lichtquellen anwenden? (1) ___ 6 M092-251-1-1</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2009-Jes-1"><h4>Rešitve – Aufgabe 2</h4><div class="sol-row"><span class="sol-num">9.</span><span class="sol-ans">Wie dunkle Löcher</span></div>
+<div class="sol-row"><span class="sol-num">10.</span><span class="sol-ans">Glänzende Materialien, warme Farben, Kontraste</span></div>
+<div class="sol-row"><span class="sol-num">11.</span><span class="sol-ans">Damit das einfallende Licht gut reflektiert wird.</span></div>
+<div class="sol-row"><span class="sol-num">12.</span><span class="sol-ans">Durch warme Farbtöne</span></div>
+<div class="sol-row"><span class="sol-num">13.</span><span class="sol-ans">Sparsam</span></div>
+<div class="sol-row"><span class="sol-num">14.</span><span class="sol-ans">An der Wand</span></div>
+<div class="sol-row"><span class="sol-num">15.</span><span class="sol-ans">Hellgrün oder hellgelb</span></div>
+<div class="sol-row"><span class="sol-num">16.</span><span class="sol-ans">Wenn der Raum tief ist.</span></div></div></div>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 3</div>
+<p class="aufgabe-instruction">Ergänzen Sie die Sätze. Die richtigen Lösungen finden Sie nur im Text.</p>
+<div class="question-item"><span class="q-num">17.</span><span class="q-text">Schon kleine Veränderungen bringen oft mehr ___ in dunkle (1) Räume.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">18.</span><span class="q-text">Peter Kunz meint, dass man auch mit einfachen Mitteln ___ (1) Licht optimal ausnützen kann.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">19.</span><span class="q-text">Mit hellen Bodenflächen und weiß lackierten Dielen wird die Reflexion des (1) ___ Lichtes verstärkt.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">20.</span><span class="q-text">Die Helligkeit des Raumes kann man außerdem auch mit passender (1) ___ beeinflussen.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">21.</span><span class="q-text">In einem Raum kann man auch mehr Licht einfangen, wenn man geschickt (1) ___ einsetzt.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">22.</span><span class="q-text">Auf jeden Fall sollte man Möbel und Wandfarben richtig ___, (1) um den Raum heller erscheinen zu lassen.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">23.</span><span class="q-text">Durch den Kontrast von hellen Flächen und dunklen Kleinmöbeln (1) ___ die Pastelltöne heller.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">24.</span><span class="q-text">Um mehr Licht in die Wohnung zu bekommen, sollte man, wenn es die Architektur erlaubt, (1) ___ Fenster einbauen. M092-251-1-1 7</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2009-Jes-2"><h4>Rešitve – Aufgabe 3</h4><div class="sol-row"><span class="sol-num">17.</span><span class="sol-ans">Helligkeit/Licht</span></div>
+<div class="sol-row"><span class="sol-num">18.</span><span class="sol-ans">natürliches</span></div>
+<div class="sol-row"><span class="sol-num">19.</span><span class="sol-ans">einfallenden</span></div>
+<div class="sol-row"><span class="sol-num">20.</span><span class="sol-ans">Möblierung</span></div>
+<div class="sol-row"><span class="sol-num">21.</span><span class="sol-ans">Spiegel</span></div>
+<div class="sol-row"><span class="sol-num">22.</span><span class="sol-ans">kombinieren</span></div>
+<div class="sol-row"><span class="sol-num">23.</span><span class="sol-ans">erscheinen</span></div>
+<div class="sol-row"><span class="sol-num">24.</span><span class="sol-ans">größere</span></div></div></div>
+</div>
+</div>
+
+<nav class="exam-nav">
+  
+  <a class="next" href="2009-spring.html">Spomladanski 2009 →</a>
+</nav>
+</main>
+<script>
+// Dark mode
+(function() {
+  const saved = localStorage.getItem('theme');
+  const sys   = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const theme = saved || (sys ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+
+function toggleTheme() {
+  const root  = document.documentElement;
+  const theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+  updateThemeBtn();
+}
+
+function updateThemeBtn() {
+  const btn   = document.getElementById('theme-btn');
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+}
+
+window.addEventListener('DOMContentLoaded', updateThemeBtn);
+
+// Solutions toggle
+function toggleSol(btn) {
+  const box = btn.nextElementSibling;
+  const open = box.classList.toggle('open');
+  btn.textContent = open ? '▲ Skrij rešitve' : '▼ Pokaži rešitve';
+}
+
+// Live search for freq table
+function filterTable(inputId, tableId) {
+  const q    = document.getElementById(inputId).value.toLowerCase();
+  const rows = document.getElementById(tableId).querySelectorAll('tbody tr');
+  rows.forEach(r => { r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
+}
+</script>
+</body>
+</html>

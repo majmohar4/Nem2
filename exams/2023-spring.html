@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nemščina – Splošna matura – Bralno razumevanje. Vaja in rešitve 2009–2023.">
+<title>Nemščina Matura – Spomladanski izpitni rok 2023</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+/* ── Tokens ── */
+:root {
+  --bg:         #faf9f6;
+  --bg2:        #f0eeea;
+  --bg3:        #e8e5df;
+  --text:       #1a1a1a;
+  --text2:      #555;
+  --text3:      #888;
+  --accent:     #2d5a8e;
+  --accent-lt:  #4076b5;
+  --accent-bg:  #e8f0fb;
+  --border:     #d0ccc4;
+  --task-bg:    #f5efe8;
+  --task-clr:   #6b4c2a;
+  --sol-bg:     #e8f0e8;
+  --sol-border: #9bbc9b;
+  --sol-text:   #1a4a1a;
+  --card-hover: #e4e0d8;
+  --shadow:     0 1px 4px rgba(0,0,0,.08);
+  --radius:     6px;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans:  'Source Sans 3', system-ui, sans-serif;
+}
+
+/* ── Dark mode ── */
+[data-theme="dark"] {
+  --bg:         #1a1a1e;
+  --bg2:        #242428;
+  --bg3:        #2e2e34;
+  --text:       #e8e6e1;
+  --text2:      #a8a49e;
+  --text3:      #706c66;
+  --accent:     #6a9fd8;
+  --accent-lt:  #8ab8f0;
+  --accent-bg:  #1e2d3e;
+  --border:     #3a3832;
+  --task-bg:    #2a2318;
+  --task-clr:   #c8956a;
+  --sol-bg:     #1a2a1a;
+  --sol-border: #4a7a4a;
+  --sol-text:   #90cc90;
+  --card-hover: #2e2e34;
+  --shadow:     0 1px 4px rgba(0,0,0,.3);
+}
+
+/* ── Base ── */
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  transition: background .2s, color .2s;
+}
+
+/* ── Sticky header ── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+}
+
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: .55rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  flex-wrap: wrap;
+}
+
+.site-logo {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex: 1;
+  flex-wrap: wrap;
+  font-family: var(--font-sans);
+  font-size: .82rem;
+}
+
+.header-nav a {
+  color: var(--text2);
+  text-decoration: none;
+  padding: .2rem .5rem;
+  border-radius: var(--radius);
+  transition: background .15s, color .15s;
+}
+.header-nav a:hover { background: var(--bg2); color: var(--accent); }
+.header-nav .sep { color: var(--border); user-select: none; }
+.header-nav .current { color: var(--accent); font-weight: 600; }
+
+.header-actions {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+.btn-icon {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .3rem .55rem;
+  cursor: pointer;
+  font-size: .85rem;
+  color: var(--text2);
+  transition: background .15s, color .15s;
+  line-height: 1;
+  font-family: var(--font-sans);
+}
+.btn-icon:hover { background: var(--bg3); color: var(--text); }
+
+/* ── Page content ── */
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── Page title ── */
+.page-title {
+  font-family: var(--font-sans);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: .5rem;
+  margin-bottom: .4rem;
+}
+
+.page-subtitle {
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  color: var(--text2);
+  margin-bottom: 2rem;
+}
+
+/* ── Index year grid ── */
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: .7rem;
+  margin: 1.2rem 0 2.5rem;
+}
+
+.year-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .8rem 1rem;
+  font-family: var(--font-sans);
+  text-decoration: none;
+  color: var(--text);
+  transition: background .15s, border-color .15s, transform .1s;
+  display: block;
+}
+.year-card:hover {
+  background: var(--card-hover);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.year-card .yc-year    { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+.year-card .yc-session { font-size: .78rem; color: var(--text2); margin-top: .1rem; }
+.year-card .yc-badge {
+  display: inline-block;
+  font-size: .7rem;
+  background: var(--sol-bg);
+  color: var(--sol-text);
+  border: 1px solid var(--sol-border);
+  border-radius: 3px;
+  padding: .1rem .35rem;
+  margin-top: .35rem;
+}
+
+/* ── Vocab link banner ── */
+.vocab-banner {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: .8rem 1.2rem;
+  margin-bottom: 2rem;
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+.vocab-banner a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.vocab-banner a:hover { text-decoration: underline; }
+
+/* ── Exam section ── */
+.exam-section { margin-bottom: 3.5rem; }
+
+.exam-header {
+  font-family: var(--font-sans);
+  background: var(--accent);
+  color: #fff;
+  padding: .75rem 1.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+/* ── Reading text block ── */
+.text-block {
+  background: var(--bg2);
+  border-left: 4px solid var(--accent);
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 1.4rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.text-block h3 {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: .6rem;
+}
+
+.text-block p {
+  font-size: .94rem;
+  margin-bottom: .5rem;
+  color: var(--text);
+}
+.text-block p:last-child { margin-bottom: 0; }
+
+/* ── Task / Aufgabe ── */
+.aufgabe { margin-bottom: 2rem; }
+
+.aufgabe-title {
+  font-family: var(--font-sans);
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--task-clr);
+  padding: .28rem .6rem;
+  background: var(--task-bg);
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: .5rem;
+}
+
+.aufgabe-instruction {
+  font-size: .88rem;
+  font-style: italic;
+  color: var(--text2);
+  margin-bottom: .8rem;
+  line-height: 1.5;
+}
+
+/* ── Questions ── */
+.question-item {
+  margin-bottom: .7rem;
+  font-size: .93rem;
+  display: flex;
+  gap: .4rem;
+  align-items: baseline;
+}
+
+.q-num {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 1.4rem;
+  flex-shrink: 0;
+}
+
+.q-text { flex: 1; }
+
+.answer-line {
+  border-bottom: 1.5px solid var(--border);
+  min-height: 1.8rem;
+  margin: .2rem 0 .6rem 1.8rem;
+}
+
+/* ── Solutions reveal ── */
+.sol-toggle {
+  margin-top: 1rem;
+}
+
+.btn-sol {
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  font-weight: 600;
+  background: var(--sol-bg);
+  border: 1px solid var(--sol-border);
+  color: var(--sol-text);
+  padding: .4rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn-sol:hover { filter: brightness(.95); }
+
+.sol-box {
+  display: none;
+  margin-top: .8rem;
+  background: var(--sol-bg);
+  border: 1px solid var(--sol-border);
+  border-radius: var(--radius);
+  padding: .9rem 1.1rem;
+}
+.sol-box.open { display: block; }
+
+.sol-box h4 {
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--sol-text);
+  margin-bottom: .5rem;
+}
+
+.sol-row {
+  display: flex;
+  gap: .5rem;
+  font-size: .88rem;
+  margin-bottom: .3rem;
+  align-items: baseline;
+}
+.sol-num { font-weight: 700; color: var(--sol-text); min-width: 1.4rem; }
+.sol-ans { color: var(--text); }
+
+/* ── Section divider ── */
+hr.divider {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 2.5rem 0;
+}
+
+/* ── Exam navigation (prev/next) ── */
+.exam-nav {
+  display: flex;
+  gap: .5rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: .88rem;
+}
+.exam-nav a {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .5rem .9rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--accent);
+  transition: background .15s;
+}
+.exam-nav a:hover { background: var(--bg3); }
+.exam-nav .next { margin-left: auto; }
+
+/* ── Vocab / Frequency page ── */
+.freq-intro {
+  font-family: var(--font-sans);
+  font-size: .88rem;
+  color: var(--text2);
+  background: var(--bg2);
+  padding: .9rem 1.2rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.section-header {
+  font-family: var(--font-sans);
+  background: var(--accent);
+  color: #fff;
+  padding: .65rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 2rem 0 1rem;
+  border-radius: var(--radius);
+}
+
+.search-input {
+  width: 100%;
+  padding: .55rem .9rem;
+  font-family: var(--font-serif);
+  font-size: .93rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  margin-bottom: 1rem;
+  transition: border-color .15s;
+}
+.search-input:focus { outline: none; border-color: var(--accent); }
+
+.freq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+  margin-bottom: 2rem;
+}
+.freq-table th {
+  background: var(--bg2);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  padding: .45rem .7rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  position: sticky;
+  top: 48px;
+}
+.freq-table td {
+  padding: .38rem .7rem;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+.freq-table tbody tr:nth-child(even) td { background: var(--bg2); }
+.freq-table td.tc-rank { width: 2.5rem; text-align: center; color: var(--text3); font-size: .78rem; }
+.freq-table td.tc-word { width: 28%; color: var(--accent); font-weight: 600; }
+.freq-table td.tc-meaning { width: 40%; }
+.freq-table td.tc-pos { width: 18%; color: var(--text3); font-style: italic; font-size: .8rem; }
+.freq-table td.tc-freq { width: 7%; text-align: center; color: var(--text3); font-size: .8rem; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .header-inner { padding: .45rem 1rem; gap: .5rem; }
+  .page { padding: 1.2rem 1rem 3rem; }
+  .year-grid { grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+  .freq-table td.tc-pos,  .freq-table th:nth-child(4),
+  .freq-table td.tc-freq, .freq-table th:nth-child(5) { display: none; }
+  .text-block { padding: .9rem 1rem; }
+  .exam-header { font-size: .95rem; }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .page { padding: 1.5rem 1.5rem 3rem; }
+  .year-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media print {
+  .site-header, .exam-nav, .sol-toggle button, .btn-icon { display: none !important; }
+  .sol-box { display: block !important; }
+  .page { padding: 0; max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="../index.html">🇩🇪 Nemščina Matura</a>
+    <nav class="header-nav">
+      <a href="../index.html">Izpiti</a>
+      <span class="sep">·</span>
+      <a href="../frequent_words.html">Besedišče</a>
+      <span class="sep">·</span><span class="current">Spomladanski izpitni rok 2023</span>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-icon" id="theme-btn" onclick="toggleTheme()" title="Preklopi temo">🌙</button>
+    </div>
+  </div>
+</header>
+<main class="page ">
+
+<h1 class="page-title">Spomladanski izpitni rok 2023</h1>
+<p class="page-subtitle">Nemščina · Splošna matura · Izpitna pola 1A · Osnovna raven · Vir: RIC</p>
+
+<div class="exam-section">
+  <div class="exam-header">
+    <span>Spomladanski izpitni rok 2023</span>
+  </div>
+  <div class="text-block">
+<h3>Tipps bei Müdigkeit und – Erschöpfung</h3>
+<p>0. Kaum etwas ist schwerer als Gewohnheiten und</p>
+<p>eingefahrene Verhaltensweisen zu ändern. Wenn wir aber</p>
+<p>feststellen, dass wir unter unserem Alltag zu leiden</p>
+<p>beginnen, dass wir uns andauernd belastet, müde und</p>
+<p>schlapp fühlen, dann sollten wir etwas dagegen tun.</p>
+<p>1. Auch wenn es sich banal anhört, ist das der erste Schritt. Der Körper sendet natürliche Signale und</p>
+<p>das ist auch gut so. Anstatt sich also weiter dagegen zu wehren oder antreiben zu lassen, sollten</p>
+<p>wir akzeptieren, dass wir uns total müde und abgeschlagen fühlen.</p>
+<p>2. Ja, richtig gelesen: Werden wir (ein bisschen) egoistischer! Wann haben wir denn das letzte Mal</p>
+<p>einen ganzen Tag, einen Abend oder wenigstens ein paar Stunden für uns ganz allein gehabt? Wir</p>
+<p>sind am Zug, unsere Batterien wieder aufzuladen. Hören wir in uns hinein, was uns jetzt guttun</p>
+<p>würde. Schaffen wir uns Freiräume, in denen wir uns von nichts und niemandem vorschreiben</p>
+<p>lassen, was zu tun und zu lassen ist! Einfach einmal unerreichbar sein und diese Freiräume</p>
+<p>nutzen, um einem Hobby oder einer Lieblingsbeschäftigung nachzugehen.</p>
+<p>3. Anspannung beherrschen die meisten von uns fast bis zur Perfektion, aber was wir eher üben</p>
+<p>müssen, ist, wie uns zu entspannen. Dafür gibt es viele Wege. Viel wichtiger ist es, dass man sich</p>
+<p>Zeit für Entspannung nimmt, man soll diese Rituale gleichmäßig so über die Zeit verteilen, dass sie</p>
+<p>den Alltag in regelmäßigen, überschaubaren Abständen unterbrechen und Erholung bieten. Solche</p>
+<p>kurzen Pausen sind eine tolle Hilfe für eine zumindest teilweise Regeneration von Körper und</p>
+<p>Geist.</p>
+<p>4. Ein Bad, ein gutes Buch, bewusstes Musikhören, all das sind einfache Mittel, um nach einem</p>
+<p>langen Tag herunterzukommen. Mit etwas mehr Zeit können Bäder, Saunabesuche und</p>
+<p>Massagen, ebenso Yoga, autogenes Training und viele andere Techniken tiefe Entspannung</p>
+<p>bringen.</p>
+<p>5. Wir wissen es ja längst: Wer Sport treibt, dem geht es einfach besser! „Viel hilft viel“ gilt dabei aber</p>
+<p>nicht immer, denn förderlicher als der einmalige Marathon sind gemäßigtes Radfahren,</p>
+<p>Spazierengehen oder Walken an zwei bis drei Tagen in der Woche. Zum Wohlgefühl tragen auch</p>
+<p>frische Luft und Tageslicht bei. Das alles stärkt das Herz-Kreislauf-System, trainiert die Muskulatur</p>
+<p>und macht uns gelassener. Das kann sich auch auf die Wahrnehmung unseres Alltags übertragen,</p>
+<p>dem wir mutiger entgegentreten und besser standhalten.</p>
+<p>6. Was wir essen, ist ein zentraler Baustein für das körperliche und seelische Wohlbefinden und</p>
+<p>unsere Gesundheit – und kein Thema, bei dem wir „Zeit sparen“ sollten. In großer Eile und</p>
+<p>kürzester Zeit ganze Fast-Food-Menüs zu verschlingen ist sinnlos, da es eine vertane Chance für</p>
+<p>eine kleine Erholung zwischendurch ist. Wer es dagegen schafft, seine Mahlzeiten überlegt</p>
+<p>anzugehen, mit Freude zuzubereiten und bewusst zu genießen, der profitiert gleich dreifach: von</p>
+<p>der Vorfreude, der Ablenkung und einem schönen Geschmackserlebnis.</p>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 1</div>
+</div>
+<div class="text-block">
+<h3>Auf den Tellern von morgen – Essen aus anderen Gegenden der Erde</h3>
+<p>Im Supermarkt gibt es seit einer Weile einen neuen Fitness-</p>
+<p>Riegel. Auf der Verpackung ist ein schwarzes Insekt mit</p>
+<p>großen Flügeln abgedruckt. Und auf der Zutatenliste steht</p>
+<p>Grillenpulver. Klarer Fall: Das ist ein Insekten-Riegel! Fast</p>
+<p>2.000 Insekten-Arten auf der Welt sind essbar. In vielen</p>
+<p>Ländern in Asien, Afrika oder Südamerika stehen Grillen,</p>
+<p>Mehlwürmer oder Heuschrecken schon immer auf dem Speiseplan der Menschen. Und das aus</p>
+<p>gutem Grund: Insekten enthalten viel Eiweiß – das braucht unser Körper beispielsweise, um Muskeln</p>
+<p>aufzubauen. Zwar ist auch in Fleisch viel Eiweiß enthalten. Aber bis z. B. ein Rind groß genug ist,</p>
+<p>dass man es schlachten und essen kann, muss ihm der Bauer sehr viel Futter geben. Um ein</p>
+<p>Kilogramm Rindfleisch zu produzieren, braucht es 25 Kilogramm Futter. Dagegen benötigt man für ein</p>
+<p>Kilogramm Insekten nur zwei Kilogramm Futter! Denn Insekten verwerten ihre Nahrung viel besser.</p>
+<p>Sich eine gebratene Grille in den Mund stecken und – knusper, knusper – darauf herumkauen? Das</p>
+<p>ist für viele Menschen in Europa kaum vorstellbar. Darum werden Insekten häufig getrocknet, zu</p>
+<p>Pulver zermahlen und kommen als Zutat in ein anderes Nahrungsmittel. So kann man die Tiere unter</p>
+<p>den anderen Zutaten nicht wirklich herausschmecken und vor allem nicht sehen. Tatsächlich, der</p>
+<p>Insekten-Riegel schmeckt eigentlich wie ein ganz normaler süßer Riegel. Vielleicht gewöhnen sich auf</p>
+<p>diese Weise mit der Zeit immer mehr Menschen daran, etwas mit Insekten zu essen?</p>
+<p>Essen aus dem Labor</p>
+<p>Nicht nur Sportlerinnen und Sportler brauchen Eiweiße für ihre Muskeln, auch alle anderen Menschen</p>
+<p>können ohne diese Nährstoffe nicht überleben. Am einfachsten bekommt man Eiweiße über tierische</p>
+<p>Nahrungsmittel, also aus Eiern, Quark oder Fleisch. Immer mehr Menschen ernähren sich inzwischen</p>
+<p>vegetarisch oder vegan. Viele davon möchten nicht, dass für ihr Essen Tiere gehalten oder</p>
+<p>geschlachtet werden. Zum Glück stecken Eiweiße auch in pflanzlichen Lebensmitteln. Besonders viel</p>
+<p>ist etwa in Bohnen oder Linsen enthalten. Vegetarier essen häufig sogenannte Fleischersatzprodukte</p>
+<p>– Tofu zum Beispiel, der aus Sojabohnen hergestellt wird, oder Seitan, den man aus Weizen macht. In</p>
+<p>manchen Fast-Food-Restaurants gibt es vegane Hamburger, die fast genauso aussehen, riechen und</p>
+<p>schmecken wie Burger aus Rindfleisch. In ihnen steckt auch viel Eiweiß, aber statt Fleisch enthalten</p>
+<p>sie hauptsächlich Soja, Weizen oder Erbsen. Manche Wissenschaftlerinnen und Wissenschaftler</p>
+<p>versuchen auch, Fleisch künstlich im Labor wachsen zu lassen. Dafür nimmt der niederländische</p>
+<p>Forscher Mark Post von einer echten Kuh nur ein paar Muskelzellen. Diese lässt er in einem Gefäß</p>
+<p>mit spezieller Nährflüssigkeit wachsen. Darin teilen sich die Zellen und bilden eine Art Muskelfleisch –</p>
+<p>nur, dass damit kein Tier verbunden ist, das fühlen oder „Muh“ sagen kann. Auch aus diesem Fleisch</p>
+<p>wurden schon Hamburger gebraten. Momentan ist das noch viel zu teuer, weil es noch entwickelt</p>
+<p>wird, aber schrittweise wird solches Kunstfleisch billiger. Forschende glauben: In ein paar Jahren</p>
+<p>könnte es in Restaurants angeboten werden. Für Fischstäbchen-Fans funktioniert das Prinzip auch:</p>
+<p>Fisch-Muskelzellen können genauso im Labor gezüchtet werden. Auch Milch, Joghurt oder Quark</p>
+<p>lassen sich heute schon ganz ohne Tiere produzieren. Eine amerikanische und eine deutsche Firma</p>
+<p>haben winzige Bakterien und Pilze mit Hilfe der Gentechnik umprogrammiert, sodass sie aus Zucker</p>
+<p>Milch produzieren.</p>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 2</div>
+<p class="aufgabe-instruction">Ergänzen Sie sinngemäß. Die richtigen Informationen finden Sie nur im Text.</p>
+<div class="question-item"><span class="q-num">1.</span><span class="q-text">Im neuen Fitness-Riegel findet man die Zutat namens ___.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">2.</span><span class="q-text">In vielen Ländern der Welt kann man Insekten regelmäßig ___.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">3.</span><span class="q-text">Statt Fleisch werden immer häufiger ___ gegessen.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">4.</span><span class="q-text">Der Geschmack der veganen Hamburger ist ___ der Geschmack der Burger aus Rindfleisch.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">5.</span><span class="q-text">Wissenschaftler sind der Meinung, dass man in Restaurants schon bald ___ bestellen könnte.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">6.</span><span class="q-text">Milch kann man auch ohne Tiere aus ___ herstellen. (6 Punkte)</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2023-Spo-1"><h4>Rešitve – Aufgabe 2</h4><div class="sol-row"><span class="sol-num">1.</span><span class="sol-ans"> Grillenpulver  Insekten</span></div>
+<div class="sol-row"><span class="sol-num">2.</span><span class="sol-ans"> essen  kaufen</span></div>
+<div class="sol-row"><span class="sol-num">3.</span><span class="sol-ans"> Fleischersatzprodukte  Pflanzen, Bohnen, Linsen</span></div>
+<div class="sol-row"><span class="sol-num">4.</span><span class="sol-ans"> (fast gleich) wie</span></div>
+<div class="sol-row"><span class="sol-num">5.</span><span class="sol-ans"> Kunstfleisch  Fleischersatzprodukte</span></div>
+<div class="sol-row"><span class="sol-num">6.</span><span class="sol-ans">Zucker NESPREJEMLJIVO:</span></div></div></div>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 3</div>
+<p class="aufgabe-instruction">Beantworten Sie kurz die Fragen. Die richtigen Informationen finden Sie nur im Text.</p>
+<div class="question-item"><span class="q-num">1.</span><span class="q-text">Warum sind Eiweiße für unseren Körper wichtig? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">2.</span><span class="q-text">Warum brauchen Insekten weniger Futter als Rind? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">3.</span><span class="q-text">Warum werden Insekten meistens als Pulver bei der Zubereitung verwendet? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">4.</span><span class="q-text">Was brauchen die Muskelzellen einer Kuh im Labor, um Muskelfleisch zu bilden? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">5.</span><span class="q-text">Warum sind die Kosten für die Laborzucht vom Fleisch so hoch? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">6.</span><span class="q-text">Was wurde mit Bakterien und Pilzen gemacht, um sie bei der Milchproduktion zu verwenden? ___ (6 Punkte)</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2023-Spo-2"><h4>Rešitve – Aufgabe 3</h4><div class="sol-row"><span class="sol-num">1.</span><span class="sol-ans">Weil sie Muskeln aufbauen.</span></div>
+<div class="sol-row"><span class="sol-num">2.</span><span class="sol-ans">Weil sie ihre Nahrung viel besser verwerten. NESPREJEMLJIVO:</span></div>
+<div class="sol-row"><span class="sol-num">3.</span><span class="sol-ans"> Weil der Insektengenuss für viele Menschen  Tofu ist gut.</span></div>
+<div class="sol-row"><span class="sol-num">4.</span><span class="sol-ans"> Sie wachsen in einem Gefäß mit spezieller  Eiweiße</span></div>
+<div class="sol-row"><span class="sol-num">5.</span><span class="sol-ans">Weil sie noch entwickelt wird. NESPREJEMLJIVO:</span></div>
+<div class="sol-row"><span class="sol-num">6.</span><span class="sol-ans"> Sie wurden mit Hilfe von Gentechnik  Aus Zucker Milch produzieren.</span></div></div></div>
+</div>
+</div>
+
+<nav class="exam-nav">
+  <a href="2023-autumn.html">← Jesenski 2023</a>
+  
+</nav>
+</main>
+<script>
+// Dark mode
+(function() {
+  const saved = localStorage.getItem('theme');
+  const sys   = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const theme = saved || (sys ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+
+function toggleTheme() {
+  const root  = document.documentElement;
+  const theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+  updateThemeBtn();
+}
+
+function updateThemeBtn() {
+  const btn   = document.getElementById('theme-btn');
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+}
+
+window.addEventListener('DOMContentLoaded', updateThemeBtn);
+
+// Solutions toggle
+function toggleSol(btn) {
+  const box = btn.nextElementSibling;
+  const open = box.classList.toggle('open');
+  btn.textContent = open ? '▲ Skrij rešitve' : '▼ Pokaži rešitve';
+}
+
+// Live search for freq table
+function filterTable(inputId, tableId) {
+  const q    = document.getElementById(inputId).value.toLowerCase();
+  const rows = document.getElementById(tableId).querySelectorAll('tbody tr');
+  rows.forEach(r => { r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
+}
+</script>
+</body>
+</html>

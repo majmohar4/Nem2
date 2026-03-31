@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nemščina – Splošna matura – Bralno razumevanje. Vaja in rešitve 2009–2023.">
+<title>Nemščina Matura – Jesenski izpitni rok 2022</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+/* ── Tokens ── */
+:root {
+  --bg:         #faf9f6;
+  --bg2:        #f0eeea;
+  --bg3:        #e8e5df;
+  --text:       #1a1a1a;
+  --text2:      #555;
+  --text3:      #888;
+  --accent:     #2d5a8e;
+  --accent-lt:  #4076b5;
+  --accent-bg:  #e8f0fb;
+  --border:     #d0ccc4;
+  --task-bg:    #f5efe8;
+  --task-clr:   #6b4c2a;
+  --sol-bg:     #e8f0e8;
+  --sol-border: #9bbc9b;
+  --sol-text:   #1a4a1a;
+  --card-hover: #e4e0d8;
+  --shadow:     0 1px 4px rgba(0,0,0,.08);
+  --radius:     6px;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans:  'Source Sans 3', system-ui, sans-serif;
+}
+
+/* ── Dark mode ── */
+[data-theme="dark"] {
+  --bg:         #1a1a1e;
+  --bg2:        #242428;
+  --bg3:        #2e2e34;
+  --text:       #e8e6e1;
+  --text2:      #a8a49e;
+  --text3:      #706c66;
+  --accent:     #6a9fd8;
+  --accent-lt:  #8ab8f0;
+  --accent-bg:  #1e2d3e;
+  --border:     #3a3832;
+  --task-bg:    #2a2318;
+  --task-clr:   #c8956a;
+  --sol-bg:     #1a2a1a;
+  --sol-border: #4a7a4a;
+  --sol-text:   #90cc90;
+  --card-hover: #2e2e34;
+  --shadow:     0 1px 4px rgba(0,0,0,.3);
+}
+
+/* ── Base ── */
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  transition: background .2s, color .2s;
+}
+
+/* ── Sticky header ── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+}
+
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: .55rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  flex-wrap: wrap;
+}
+
+.site-logo {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex: 1;
+  flex-wrap: wrap;
+  font-family: var(--font-sans);
+  font-size: .82rem;
+}
+
+.header-nav a {
+  color: var(--text2);
+  text-decoration: none;
+  padding: .2rem .5rem;
+  border-radius: var(--radius);
+  transition: background .15s, color .15s;
+}
+.header-nav a:hover { background: var(--bg2); color: var(--accent); }
+.header-nav .sep { color: var(--border); user-select: none; }
+.header-nav .current { color: var(--accent); font-weight: 600; }
+
+.header-actions {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+.btn-icon {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .3rem .55rem;
+  cursor: pointer;
+  font-size: .85rem;
+  color: var(--text2);
+  transition: background .15s, color .15s;
+  line-height: 1;
+  font-family: var(--font-sans);
+}
+.btn-icon:hover { background: var(--bg3); color: var(--text); }
+
+/* ── Page content ── */
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── Page title ── */
+.page-title {
+  font-family: var(--font-sans);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: .5rem;
+  margin-bottom: .4rem;
+}
+
+.page-subtitle {
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  color: var(--text2);
+  margin-bottom: 2rem;
+}
+
+/* ── Index year grid ── */
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: .7rem;
+  margin: 1.2rem 0 2.5rem;
+}
+
+.year-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .8rem 1rem;
+  font-family: var(--font-sans);
+  text-decoration: none;
+  color: var(--text);
+  transition: background .15s, border-color .15s, transform .1s;
+  display: block;
+}
+.year-card:hover {
+  background: var(--card-hover);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.year-card .yc-year    { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+.year-card .yc-session { font-size: .78rem; color: var(--text2); margin-top: .1rem; }
+.year-card .yc-badge {
+  display: inline-block;
+  font-size: .7rem;
+  background: var(--sol-bg);
+  color: var(--sol-text);
+  border: 1px solid var(--sol-border);
+  border-radius: 3px;
+  padding: .1rem .35rem;
+  margin-top: .35rem;
+}
+
+/* ── Vocab link banner ── */
+.vocab-banner {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: .8rem 1.2rem;
+  margin-bottom: 2rem;
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+.vocab-banner a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.vocab-banner a:hover { text-decoration: underline; }
+
+/* ── Exam section ── */
+.exam-section { margin-bottom: 3.5rem; }
+
+.exam-header {
+  font-family: var(--font-sans);
+  background: var(--accent);
+  color: #fff;
+  padding: .75rem 1.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+/* ── Reading text block ── */
+.text-block {
+  background: var(--bg2);
+  border-left: 4px solid var(--accent);
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 1.4rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.text-block h3 {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: .6rem;
+}
+
+.text-block p {
+  font-size: .94rem;
+  margin-bottom: .5rem;
+  color: var(--text);
+}
+.text-block p:last-child { margin-bottom: 0; }
+
+/* ── Task / Aufgabe ── */
+.aufgabe { margin-bottom: 2rem; }
+
+.aufgabe-title {
+  font-family: var(--font-sans);
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--task-clr);
+  padding: .28rem .6rem;
+  background: var(--task-bg);
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: .5rem;
+}
+
+.aufgabe-instruction {
+  font-size: .88rem;
+  font-style: italic;
+  color: var(--text2);
+  margin-bottom: .8rem;
+  line-height: 1.5;
+}
+
+/* ── Questions ── */
+.question-item {
+  margin-bottom: .7rem;
+  font-size: .93rem;
+  display: flex;
+  gap: .4rem;
+  align-items: baseline;
+}
+
+.q-num {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 1.4rem;
+  flex-shrink: 0;
+}
+
+.q-text { flex: 1; }
+
+.answer-line {
+  border-bottom: 1.5px solid var(--border);
+  min-height: 1.8rem;
+  margin: .2rem 0 .6rem 1.8rem;
+}
+
+/* ── Solutions reveal ── */
+.sol-toggle {
+  margin-top: 1rem;
+}
+
+.btn-sol {
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  font-weight: 600;
+  background: var(--sol-bg);
+  border: 1px solid var(--sol-border);
+  color: var(--sol-text);
+  padding: .4rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn-sol:hover { filter: brightness(.95); }
+
+.sol-box {
+  display: none;
+  margin-top: .8rem;
+  background: var(--sol-bg);
+  border: 1px solid var(--sol-border);
+  border-radius: var(--radius);
+  padding: .9rem 1.1rem;
+}
+.sol-box.open { display: block; }
+
+.sol-box h4 {
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--sol-text);
+  margin-bottom: .5rem;
+}
+
+.sol-row {
+  display: flex;
+  gap: .5rem;
+  font-size: .88rem;
+  margin-bottom: .3rem;
+  align-items: baseline;
+}
+.sol-num { font-weight: 700; color: var(--sol-text); min-width: 1.4rem; }
+.sol-ans { color: var(--text); }
+
+/* ── Section divider ── */
+hr.divider {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 2.5rem 0;
+}
+
+/* ── Exam navigation (prev/next) ── */
+.exam-nav {
+  display: flex;
+  gap: .5rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: .88rem;
+}
+.exam-nav a {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .5rem .9rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--accent);
+  transition: background .15s;
+}
+.exam-nav a:hover { background: var(--bg3); }
+.exam-nav .next { margin-left: auto; }
+
+/* ── Vocab / Frequency page ── */
+.freq-intro {
+  font-family: var(--font-sans);
+  font-size: .88rem;
+  color: var(--text2);
+  background: var(--bg2);
+  padding: .9rem 1.2rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.section-header {
+  font-family: var(--font-sans);
+  background: var(--accent);
+  color: #fff;
+  padding: .65rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 2rem 0 1rem;
+  border-radius: var(--radius);
+}
+
+.search-input {
+  width: 100%;
+  padding: .55rem .9rem;
+  font-family: var(--font-serif);
+  font-size: .93rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  margin-bottom: 1rem;
+  transition: border-color .15s;
+}
+.search-input:focus { outline: none; border-color: var(--accent); }
+
+.freq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+  margin-bottom: 2rem;
+}
+.freq-table th {
+  background: var(--bg2);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  padding: .45rem .7rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  position: sticky;
+  top: 48px;
+}
+.freq-table td {
+  padding: .38rem .7rem;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+.freq-table tbody tr:nth-child(even) td { background: var(--bg2); }
+.freq-table td.tc-rank { width: 2.5rem; text-align: center; color: var(--text3); font-size: .78rem; }
+.freq-table td.tc-word { width: 28%; color: var(--accent); font-weight: 600; }
+.freq-table td.tc-meaning { width: 40%; }
+.freq-table td.tc-pos { width: 18%; color: var(--text3); font-style: italic; font-size: .8rem; }
+.freq-table td.tc-freq { width: 7%; text-align: center; color: var(--text3); font-size: .8rem; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .header-inner { padding: .45rem 1rem; gap: .5rem; }
+  .page { padding: 1.2rem 1rem 3rem; }
+  .year-grid { grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+  .freq-table td.tc-pos,  .freq-table th:nth-child(4),
+  .freq-table td.tc-freq, .freq-table th:nth-child(5) { display: none; }
+  .text-block { padding: .9rem 1rem; }
+  .exam-header { font-size: .95rem; }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .page { padding: 1.5rem 1.5rem 3rem; }
+  .year-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media print {
+  .site-header, .exam-nav, .sol-toggle button, .btn-icon { display: none !important; }
+  .sol-box { display: block !important; }
+  .page { padding: 0; max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="../index.html">🇩🇪 Nemščina Matura</a>
+    <nav class="header-nav">
+      <a href="../index.html">Izpiti</a>
+      <span class="sep">·</span>
+      <a href="../frequent_words.html">Besedišče</a>
+      <span class="sep">·</span><span class="current">Jesenski izpitni rok 2022</span>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-icon" id="theme-btn" onclick="toggleTheme()" title="Preklopi temo">🌙</button>
+    </div>
+  </div>
+</header>
+<main class="page ">
+
+<h1 class="page-title">Jesenski izpitni rok 2022</h1>
+<p class="page-subtitle">Nemščina · Splošna matura · Izpitna pola 1A · Osnovna raven · Vir: RIC</p>
+
+<div class="exam-section">
+  <div class="exam-header">
+    <span>Jesenski izpitni rok 2022</span>
+  </div>
+  <div class="text-block">
+<h3>Alexander von Humboldt – Vor 250 Jahren, genau am 14. September 1769, wurde Alexander von</h3>
+<p>Humboldt als Sohn reicher Adeliger in Berlin geboren. Sein</p>
+<p>privilegiertes Leben und den für ihn vorgesehenen Staatsdienst ließ er</p>
+<p>zurück und finanzierte mit dem reichen Erbe seiner Familie eine</p>
+<p>fünfjährige Entdeckungsreise nach Mittel- und Südamerika, die 1799</p>
+<p>startete. Diese Reise machte Alexander von Humboldt zu einem der</p>
+<p>berühmtesten Wissenschaftler seiner Zeit. Er sammelte auf dieser</p>
+<p>Entdeckungsreise Unmengen an neuen botanischen und geologischen</p>
+<p>Daten, drang in Gebiete vor, die noch kein Europäer vor ihm gesehen</p>
+<p>hatte. Der rastlose Forscher beschäftigte sich jedoch nicht nur mit</p>
+<p>Biologie und Zoologie, er war auch Kartograf und Vulkanologe, Experte</p>
+<p>für Landwirtschaft und Bergbau und befasste sich mit Meereskunde und</p>
+<p>Meteorologie. Heute sind weltweit mehr Pflanzen, Tiere und Plätze</p>
+<p>nach Humboldt benannt als nach irgendeinem anderen Forscher.</p>
+<p>Es waren aber nicht seine unbestrittenen wissenschaftlichen Ergebnisse, sondern vor allem sein</p>
+<p>neuer Blick auf die Natur, mit dem Humboldt seine Zeitgenossen und auch nachfolgende</p>
+<p>Generationen beeinflusst hat. Denn es ging Humboldt eben nicht nur um eine reine Vermessung der</p>
+<p>Welt, sondern vor allem darum, die Natur als einen einzigen lebenden Organismus, den man sich wie</p>
+<p>ein dicht ineinander verwobenes Netz vorstellen muss, in dem vom kleinsten Insekt bis zum größten</p>
+<p>Baum alles miteinander seinen unverzichtbaren Platz hat, in dem alles einander spiegelt. Geht ein</p>
+<p>Teil, und sei er noch so klein und scheinbar unbedeutend, davon verloren, sind die Folgen fatal. Ein</p>
+<p>aktueller Beleg für Humboldts Erkenntnis wäre etwa das erst seit Kurzem thematisierte</p>
+<p>Insektensterben, dessen dramatische Auswirkungen auf das gesamte Ökosystem gerade ins</p>
+<p>öffentliche Bewusstsein dringen.</p>
+<p>Was Alexander von Humboldt heute so aktuell macht, ist, dass er außerdem der Erste war, der von</p>
+<p>einem globalen Klima sprach, der die dramatischen Folgen von Abholzung und Monokulturen</p>
+<p>thematisierte. Wenn der Mensch so weitermache, so Humboldt, werde er unweigerlich einen</p>
+<p>Klimawandel herbeiführen, der weitreichende Folgen für Natur und Menschen haben wird – warnte</p>
+<p>der große Gelehrte bereits in der ersten Hälfte des 19. Jahrhunderts.</p>
+<p>Alexander von Humboldt war aber nicht nur Klima- und Umweltschützer. Trotz seiner bedeutenden</p>
+<p>wissenschaftlichen Leistungen plädierte er dafür, sich der Natur nicht ausschließlich mit dem</p>
+<p>Verstand, mittels Daten und Vermessungen, sondern vor allem mit dem Herzen, den Gefühlen zu</p>
+<p>nähern. „Die Natur muss gefühlt werden“, lautete Humboldts Aufforderung: Wer eine Blumenwiese</p>
+<p>nach einem sommerlichen Regenschauer bestaunen, riechen und fühlen kann; wer die Poesie von</p>
+<p>tanzenden Meereswellen auf sich wirken lassen kann, der, so der Forscher, vermag sich der</p>
+<p>Vollkommenheit der Natur anzunähern und wird alles tun, um diese zu schützen. Wer kann dem</p>
+<p>großen Naturforscher hier widersprechen?</p>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 1</div>
+<p class="aufgabe-instruction">Entscheiden Sie, ob diese Behauptungen richtig (R) oder falsch (F) sind. Markieren Sie jeweils
+den entsprechenden Buchstaben ().</p>
+<div class="question-item"><span class="q-num">1.</span><span class="q-text">Mit dem geerbten Geld konnte Humboldt seine Entdeckungsreise nicht bezahlen.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">2.</span><span class="q-text">Durch die Reise nach Mittel- und Südamerika wurde er allerdings noch nicht bekannt.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">3.</span><span class="q-text">Er erforschte viele Wissensgebiete, unter anderem die Kartografie und Vulkanologie. Es werden nach keinem anderen Wissenschaftler so viele Lebewesen</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">4.</span><span class="q-text">. benannt wie nach Humboldt.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">5.</span><span class="q-text">Er warnte bereits im 19. Jahrhundert vor dem Klimawandel.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">6.</span><span class="q-text">Nach Humboldt sollte man die Natur fühlen und auch verstehen. (6 Punkte)</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2022-Jes-0"><h4>Rešitve – Aufgabe 1</h4><div class="sol-row"><span class="sol-num">1.</span><span class="sol-ans">F</span></div>
+<div class="sol-row"><span class="sol-num">2.</span><span class="sol-ans">F</span></div>
+<div class="sol-row"><span class="sol-num">3.</span><span class="sol-ans">R</span></div>
+<div class="sol-row"><span class="sol-num">4.</span><span class="sol-ans">R</span></div>
+<div class="sol-row"><span class="sol-num">5.</span><span class="sol-ans">R</span></div>
+<div class="sol-row"><span class="sol-num">6.</span><span class="sol-ans">R</span></div></div></div>
+</div>
+<div class="text-block">
+<h3>Ja, ich will!</h3>
+<p>Jedes dritte Ehepaar in Deutschland lässt sich scheiden. Aber vom Heiraten hält das die Menschen</p>
+<p>nicht ab: Fast 407 500 Paare haben sich 2017 das Jawort gegeben, viel mehr als vor fünf Jahren.</p>
+<p>Warum heiraten die Deutschen wieder öfter? „Für mich ist die Ehe ein Symbol dafür, dass mein Mann,</p>
+<p>mein Sohn und ich eine Familie sind“, antwortet Rebekka Volmert. So sehen es viele. In einer</p>
+<p>Umfrage des Portals Statista zu den wichtigsten Heiratsmotiven antworten 46 Prozent der Befragten,</p>
+<p>dass dadurch die Verbindung zum Partner stärker wird. 34 Prozent finden, dass eine Heirat ein</p>
+<p>Liebesbeweis ist. Und 30 Prozent meinen: „Durch eine Hochzeit wird man zu einer richtigen Familie.“</p>
+<p>Man sagt über die Deutschen, dass sie gern pragmatisch denken. Aber bei der Ehe dominierten die</p>
+<p>Emotionen. Erst an fünfter Stelle nennen die Menschen bei der Umfrage finanzielle Motive für eine</p>
+<p>Heirat – wie das Sparen von Steuern. „Natürlich ist es positiv für uns, dass wir als Ehepaar weniger</p>
+<p>Steuern zahlen müssen“, sagt Volmert. „Aber viel wichtiger ist es, dass wir jetzt alle drei denselben</p>
+<p>Nachnamen haben. Das macht vieles einfacher, zum Beispiel Arztbesuche mit unserem Sohn.“</p>
+<p>Auch wenn eine Heirat manches leichter macht – der Weg dorthin ist es nicht immer. Eine wichtige</p>
+<p>Station ist die Anmeldung beim Standesamt. Dafür braucht man mehrere Dokumente. Volmert und ihr</p>
+<p>Partner mussten zu der Anmeldung ihre Ausweise mitbringen und ihre Geburtsurkunden – auch die</p>
+<p>ihres Sohnes. Eine spezielle Meldebescheinigung haben sie auf dem Amt bekommen. „Ich war</p>
+<p>überrascht, wie unkompliziert die Anmeldung war“, erzählt Volmert.</p>
+<p>Komplexer wird es, wenn einer der Verlobten Ausländer ist. Mehr als 46 000 binationale Paare mit</p>
+<p>einem deutschen und einem ausländischen Partner haben 2017 in Deutschland geheiratet. „Der</p>
+<p>bürokratische Prozess bei binationalen Ehen ist individuell“, sagt Swenja Gerhard vom Verband</p>
+<p>binationaler Familien und Partnerschaften in Frankfurt. Sie erklärt: „Zwei Aspekte sind entscheidend:</p>
+<p>der Wohnort des ausländischen Verlobten und seine Staatsangehörigkeit.“</p>
+<p>Kommt der ausländische Partner aus der Europäischen Union, ist vieles einfacher. Sonst kann es zum</p>
+<p>Beispiel schwierig sein, eine Geburtsurkunde zu bekommen. „In Brasilien, auf den Philippinen oder in</p>
+<p>der Türkei kann es da Probleme geben“, sagt Gerhard. Die Juristin empfiehlt: „Prüfen Sie in allen</p>
+<p>Dokumenten: Vorname, Nachname, Geburtsdatum und Geburtsort müssen überall korrekt und gleich</p>
+<p>geschrieben sein.“</p>
+<p>Binationale Ehepaare brauchen auch ein Ehefähigkeitszeugnis. Das beantragt der ausländische</p>
+<p>Partner in seinem Heimatland. Es dokumentiert, dass die Verlobten nicht schon verheiratet und nicht</p>
+<p>miteinander verwandt sind. Aber nicht in allen Staaten bekommt man es: „Nur circa 30 Länder stellen</p>
+<p>ein Ehefähigkeitszeugnis aus“, sagt Gerhard. Tut es das Heimatland nicht, muss der ausländische</p>
+<p>Partner eine Befreiung beantragen. Das alles kann Monate dauern. Sind alle ausländischen</p>
+<p>Dokumente da, muss man sie noch übersetzen lassen – und das am besten in Deutschland von</p>
+<p>einem vereidigten Übersetzer, denn er kennt die juristische Sprache genau.</p>
+<p>Die Bürokratie sollte aber binationale Paare nicht vom Heiraten abhalten. So gibt es in vielen Städten</p>
+<p>Beratungsangebote, zum Beispiel vom Verband binationaler Familien und Partnerschaften. „Wir</p>
+<p>helfen Menschen in genau diesen Situationen“, sagt Gerhard.</p>
+<p>Wenn dieser Teil des Weges zur Heirat geschafft ist, braucht man einen Termin für die Trauung auf</p>
+<p>dem Standesamt. Wer an einem speziellen Tag wie dem 5. 5. oder dem 6. 6., im Frühling oder im</p>
+<p>Sommer heiraten möchte, sollte sich früh um einen Termin kümmern. Zu einer anderen Zeit kann es</p>
+<p>auch spontan klappen. Volmert und ihr Verlobter hatten Glück: Sie haben schon zwei Wochen nach</p>
+<p>ihrer Anmeldung einen Termin an einem Dienstag bekommen.</p>
+<p>„Die Trauung war schön, aber sehr kurz“, sagt Volmert. „Mich hat überrascht, wie formell manches</p>
+<p>war“, erzählt sie. „Zum Beispiel die Antwort auf die Frage, ob man den anderen heiraten will. Da war</p>
+<p>es ganz wichtig, dass man klar und deutlich Ja sagt.“</p>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 2</div>
+<p class="aufgabe-instruction">Beantworten Sie kurz die Fragen. Die richtigen Lösungen finden Sie nur im Text.</p>
+<div class="question-item"><span class="q-num">1.</span><span class="q-text">Was ist laut der Umfrage der häufigste Grund für die Heirat? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">2.</span><span class="q-text">Welchen finanziellen Vorteil hat Heirat für die Deutschen? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">3.</span><span class="q-text">Welche Dokumente mussten Rebekka Volmert und ihr Partner bei der Heiratsanmeldung vorlegen? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">4.</span><span class="q-text">Wer muss bei der Heiratsanmeldung das Ehefähigkeitszeugnis vorlegen? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">5.</span><span class="q-text">Warum ist es oft schwierig, ein Ehefähigkeitszeugnis zu bekommen? ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">6.</span><span class="q-text">Was macht man, wenn man kein Ehefähigkeitszeugnis bekommen kann? ___ (6 Punkte)</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2022-Jes-1"><h4>Rešitve – Aufgabe 2</h4><div class="sol-row"><span class="sol-num">1.</span><span class="sol-ans"> Die Verbindung zwischen den Partnern wird stärker.</span></div>
+<div class="sol-row"><span class="sol-num">2.</span><span class="sol-ans">Sie sparen an Steuern.</span></div>
+<div class="sol-row"><span class="sol-num">3.</span><span class="sol-ans">Ausweise und Geburtsurkunden. Napačna rešitev, če</span></div>
+<div class="sol-row"><span class="sol-num">4.</span><span class="sol-ans"> Der ausländische Partner.</span></div>
+<div class="sol-row"><span class="sol-num">5.</span><span class="sol-ans"> Nicht alle Staaten stellen es aus.</span></div>
+<div class="sol-row"><span class="sol-num">6.</span><span class="sol-ans">Man beantragt eine Befreiung davon.</span></div></div></div>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 3</div>
+<p class="aufgabe-instruction">Ergänzen Sie die Sätze. Die richtigen Lösungen finden Sie nur im Text.</p>
+<div class="question-item"><span class="q-num">1.</span><span class="q-text">Wenn man heiraten will, muss man sich ___ anmelden.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">2.</span><span class="q-text">Bei jeder Heiratsanmeldung binationaler Paare spielt sowohl der Wohnort des ausländischen Partners als auch seine ___ eine wichtige Rolle.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">3.</span><span class="q-text">Bei der Heiratsanmeldung binationaler Paare ist vom Vorteil, wenn der ausländische Partner ___.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">4.</span><span class="q-text">Die nötigen Dokumente müssen in die ___ übersetzt werden.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">5.</span><span class="q-text">Hochzeitstermine im Frühling und im Sommer sind ___, deshalb muss man sie lange im Voraus reservieren.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">6.</span><span class="q-text">Rebekka Volmert stellt erstaunt fest, dass ihre Hochzeit zwar schön, aber kurz war, doch zugleich war sie auch sehr ___. (6 Punkte) Prazna stran OBRNITE LIST.</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2022-Jes-2"><h4>Rešitve – Aufgabe 3</h4><div class="sol-row"><span class="sol-num">1.</span><span class="sol-ans">beim Standesamt</span></div>
+<div class="sol-row"><span class="sol-num">2.</span><span class="sol-ans"> Nationalität</span></div>
+<div class="sol-row"><span class="sol-num">3.</span><span class="sol-ans"> aus EU kommt europäisch</span></div>
+<div class="sol-row"><span class="sol-num">4.</span><span class="sol-ans">deutsche Sprache NESPREJEMLJIVO:</span></div>
+<div class="sol-row"><span class="sol-num">5.</span><span class="sol-ans"> beliebt</span></div>
+<div class="sol-row"><span class="sol-num">6.</span><span class="sol-ans"> formell</span></div></div></div>
+</div>
+</div>
+
+<nav class="exam-nav">
+  <a href="2021-spring.html">← Spomladanski 2021</a>
+  <a class="next" href="2022-spring.html">Spomladanski 2022 →</a>
+</nav>
+</main>
+<script>
+// Dark mode
+(function() {
+  const saved = localStorage.getItem('theme');
+  const sys   = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const theme = saved || (sys ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+
+function toggleTheme() {
+  const root  = document.documentElement;
+  const theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+  updateThemeBtn();
+}
+
+function updateThemeBtn() {
+  const btn   = document.getElementById('theme-btn');
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+}
+
+window.addEventListener('DOMContentLoaded', updateThemeBtn);
+
+// Solutions toggle
+function toggleSol(btn) {
+  const box = btn.nextElementSibling;
+  const open = box.classList.toggle('open');
+  btn.textContent = open ? '▲ Skrij rešitve' : '▼ Pokaži rešitve';
+}
+
+// Live search for freq table
+function filterTable(inputId, tableId) {
+  const q    = document.getElementById(inputId).value.toLowerCase();
+  const rows = document.getElementById(tableId).querySelectorAll('tbody tr');
+  rows.forEach(r => { r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
+}
+</script>
+</body>
+</html>

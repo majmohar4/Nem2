@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nemščina – Splošna matura – Bralno razumevanje. Vaja in rešitve 2009–2023.">
+<title>Nemščina Matura – Spomladanski izpitni rok 2010</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+/* ── Tokens ── */
+:root {
+  --bg:         #faf9f6;
+  --bg2:        #f0eeea;
+  --bg3:        #e8e5df;
+  --text:       #1a1a1a;
+  --text2:      #555;
+  --text3:      #888;
+  --accent:     #2d5a8e;
+  --accent-lt:  #4076b5;
+  --accent-bg:  #e8f0fb;
+  --border:     #d0ccc4;
+  --task-bg:    #f5efe8;
+  --task-clr:   #6b4c2a;
+  --sol-bg:     #e8f0e8;
+  --sol-border: #9bbc9b;
+  --sol-text:   #1a4a1a;
+  --card-hover: #e4e0d8;
+  --shadow:     0 1px 4px rgba(0,0,0,.08);
+  --radius:     6px;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-sans:  'Source Sans 3', system-ui, sans-serif;
+}
+
+/* ── Dark mode ── */
+[data-theme="dark"] {
+  --bg:         #1a1a1e;
+  --bg2:        #242428;
+  --bg3:        #2e2e34;
+  --text:       #e8e6e1;
+  --text2:      #a8a49e;
+  --text3:      #706c66;
+  --accent:     #6a9fd8;
+  --accent-lt:  #8ab8f0;
+  --accent-bg:  #1e2d3e;
+  --border:     #3a3832;
+  --task-bg:    #2a2318;
+  --task-clr:   #c8956a;
+  --sol-bg:     #1a2a1a;
+  --sol-border: #4a7a4a;
+  --sol-text:   #90cc90;
+  --card-hover: #2e2e34;
+  --shadow:     0 1px 4px rgba(0,0,0,.3);
+}
+
+/* ── Base ── */
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-serif);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  transition: background .2s, color .2s;
+}
+
+/* ── Sticky header ── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+}
+
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: .55rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  flex-wrap: wrap;
+}
+
+.site-logo {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex: 1;
+  flex-wrap: wrap;
+  font-family: var(--font-sans);
+  font-size: .82rem;
+}
+
+.header-nav a {
+  color: var(--text2);
+  text-decoration: none;
+  padding: .2rem .5rem;
+  border-radius: var(--radius);
+  transition: background .15s, color .15s;
+}
+.header-nav a:hover { background: var(--bg2); color: var(--accent); }
+.header-nav .sep { color: var(--border); user-select: none; }
+.header-nav .current { color: var(--accent); font-weight: 600; }
+
+.header-actions {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+.btn-icon {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .3rem .55rem;
+  cursor: pointer;
+  font-size: .85rem;
+  color: var(--text2);
+  transition: background .15s, color .15s;
+  line-height: 1;
+  font-family: var(--font-sans);
+}
+.btn-icon:hover { background: var(--bg3); color: var(--text); }
+
+/* ── Page content ── */
+.page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ── Page title ── */
+.page-title {
+  font-family: var(--font-sans);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: .5rem;
+  margin-bottom: .4rem;
+}
+
+.page-subtitle {
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  color: var(--text2);
+  margin-bottom: 2rem;
+}
+
+/* ── Index year grid ── */
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: .7rem;
+  margin: 1.2rem 0 2.5rem;
+}
+
+.year-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: .8rem 1rem;
+  font-family: var(--font-sans);
+  text-decoration: none;
+  color: var(--text);
+  transition: background .15s, border-color .15s, transform .1s;
+  display: block;
+}
+.year-card:hover {
+  background: var(--card-hover);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.year-card .yc-year    { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+.year-card .yc-session { font-size: .78rem; color: var(--text2); margin-top: .1rem; }
+.year-card .yc-badge {
+  display: inline-block;
+  font-size: .7rem;
+  background: var(--sol-bg);
+  color: var(--sol-text);
+  border: 1px solid var(--sol-border);
+  border-radius: 3px;
+  padding: .1rem .35rem;
+  margin-top: .35rem;
+}
+
+/* ── Vocab link banner ── */
+.vocab-banner {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: .8rem 1.2rem;
+  margin-bottom: 2rem;
+  font-family: var(--font-sans);
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+.vocab-banner a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.vocab-banner a:hover { text-decoration: underline; }
+
+/* ── Exam section ── */
+.exam-section { margin-bottom: 3.5rem; }
+
+.exam-header {
+  font-family: var(--font-sans);
+  background: var(--accent);
+  color: #fff;
+  padding: .75rem 1.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+/* ── Reading text block ── */
+.text-block {
+  background: var(--bg2);
+  border-left: 4px solid var(--accent);
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 1.4rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.text-block h3 {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: .6rem;
+}
+
+.text-block p {
+  font-size: .94rem;
+  margin-bottom: .5rem;
+  color: var(--text);
+}
+.text-block p:last-child { margin-bottom: 0; }
+
+/* ── Task / Aufgabe ── */
+.aufgabe { margin-bottom: 2rem; }
+
+.aufgabe-title {
+  font-family: var(--font-sans);
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--task-clr);
+  padding: .28rem .6rem;
+  background: var(--task-bg);
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: .5rem;
+}
+
+.aufgabe-instruction {
+  font-size: .88rem;
+  font-style: italic;
+  color: var(--text2);
+  margin-bottom: .8rem;
+  line-height: 1.5;
+}
+
+/* ── Questions ── */
+.question-item {
+  margin-bottom: .7rem;
+  font-size: .93rem;
+  display: flex;
+  gap: .4rem;
+  align-items: baseline;
+}
+
+.q-num {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 1.4rem;
+  flex-shrink: 0;
+}
+
+.q-text { flex: 1; }
+
+.answer-line {
+  border-bottom: 1.5px solid var(--border);
+  min-height: 1.8rem;
+  margin: .2rem 0 .6rem 1.8rem;
+}
+
+/* ── Solutions reveal ── */
+.sol-toggle {
+  margin-top: 1rem;
+}
+
+.btn-sol {
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  font-weight: 600;
+  background: var(--sol-bg);
+  border: 1px solid var(--sol-border);
+  color: var(--sol-text);
+  padding: .4rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn-sol:hover { filter: brightness(.95); }
+
+.sol-box {
+  display: none;
+  margin-top: .8rem;
+  background: var(--sol-bg);
+  border: 1px solid var(--sol-border);
+  border-radius: var(--radius);
+  padding: .9rem 1.1rem;
+}
+.sol-box.open { display: block; }
+
+.sol-box h4 {
+  font-family: var(--font-sans);
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--sol-text);
+  margin-bottom: .5rem;
+}
+
+.sol-row {
+  display: flex;
+  gap: .5rem;
+  font-size: .88rem;
+  margin-bottom: .3rem;
+  align-items: baseline;
+}
+.sol-num { font-weight: 700; color: var(--sol-text); min-width: 1.4rem; }
+.sol-ans { color: var(--text); }
+
+/* ── Section divider ── */
+hr.divider {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 2.5rem 0;
+}
+
+/* ── Exam navigation (prev/next) ── */
+.exam-nav {
+  display: flex;
+  gap: .5rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: .88rem;
+}
+.exam-nav a {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .5rem .9rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--accent);
+  transition: background .15s;
+}
+.exam-nav a:hover { background: var(--bg3); }
+.exam-nav .next { margin-left: auto; }
+
+/* ── Vocab / Frequency page ── */
+.freq-intro {
+  font-family: var(--font-sans);
+  font-size: .88rem;
+  color: var(--text2);
+  background: var(--bg2);
+  padding: .9rem 1.2rem;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.section-header {
+  font-family: var(--font-sans);
+  background: var(--accent);
+  color: #fff;
+  padding: .65rem 1.2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 2rem 0 1rem;
+  border-radius: var(--radius);
+}
+
+.search-input {
+  width: 100%;
+  padding: .55rem .9rem;
+  font-family: var(--font-serif);
+  font-size: .93rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  margin-bottom: 1rem;
+  transition: border-color .15s;
+}
+.search-input:focus { outline: none; border-color: var(--accent); }
+
+.freq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+  margin-bottom: 2rem;
+}
+.freq-table th {
+  background: var(--bg2);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  padding: .45rem .7rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  position: sticky;
+  top: 48px;
+}
+.freq-table td {
+  padding: .38rem .7rem;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+.freq-table tbody tr:nth-child(even) td { background: var(--bg2); }
+.freq-table td.tc-rank { width: 2.5rem; text-align: center; color: var(--text3); font-size: .78rem; }
+.freq-table td.tc-word { width: 28%; color: var(--accent); font-weight: 600; }
+.freq-table td.tc-meaning { width: 40%; }
+.freq-table td.tc-pos { width: 18%; color: var(--text3); font-style: italic; font-size: .8rem; }
+.freq-table td.tc-freq { width: 7%; text-align: center; color: var(--text3); font-size: .8rem; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .header-inner { padding: .45rem 1rem; gap: .5rem; }
+  .page { padding: 1.2rem 1rem 3rem; }
+  .year-grid { grid-template-columns: repeat(2, 1fr); gap: .5rem; }
+  .freq-table td.tc-pos,  .freq-table th:nth-child(4),
+  .freq-table td.tc-freq, .freq-table th:nth-child(5) { display: none; }
+  .text-block { padding: .9rem 1rem; }
+  .exam-header { font-size: .95rem; }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .page { padding: 1.5rem 1.5rem 3rem; }
+  .year-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media print {
+  .site-header, .exam-nav, .sol-toggle button, .btn-icon { display: none !important; }
+  .sol-box { display: block !important; }
+  .page { padding: 0; max-width: 100%; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="../index.html">🇩🇪 Nemščina Matura</a>
+    <nav class="header-nav">
+      <a href="../index.html">Izpiti</a>
+      <span class="sep">·</span>
+      <a href="../frequent_words.html">Besedišče</a>
+      <span class="sep">·</span><span class="current">Spomladanski izpitni rok 2010</span>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-icon" id="theme-btn" onclick="toggleTheme()" title="Preklopi temo">🌙</button>
+    </div>
+  </div>
+</header>
+<main class="page ">
+
+<h1 class="page-title">Spomladanski izpitni rok 2010</h1>
+<p class="page-subtitle">Nemščina · Splošna matura · Izpitna pola 1A · Osnovna raven · Vir: RIC</p>
+
+<div class="exam-section">
+  <div class="exam-header">
+    <span>Spomladanski izpitni rok 2010</span>
+  </div>
+  <div class="text-block">
+<h3>Das blau-weiße Für jüngere Schlümpfe-Fans wie Beth aus – England steht der Spaß im Vordergrund. &quot;Ich</h3>
+<p>mag sie sehr. Sie sind witzig und jeder von</p>
+<p>Zwergenkollektiv feiert</p>
+<p>ihnen ist einzigartig. Jeder Schlumpf hat seine</p>
+<p>eigene Persönlichkeit und sie arbeiten alle</p>
+<p>ein Jubiläum</p>
+<p>zusammen&quot;, sagt sie.</p>
+<p>Die kleinen Witzbolde spielen sich bei jeder</p>
+<p>Gelegenheit Streiche. Aber wenn es darauf</p>
+<p>ankommt, dann halten sie brüderlich</p>
+<p>zusammen. Alleine sind sie klein, gemeinsam</p>
+<p>aber stark. Peyo wollte seinen Lesern auch</p>
+<p>Werte wie Solidarität und Toleranz vermitteln.</p>
+<p>Seit 50 Jahren bevölkern die Schlümpfe</p>
+<p>unsere Welt, obwohl sie ja eigentlich viel</p>
+<p>älter sind. 1958 tauchten die blau-weißen</p>
+<p>Zwerge das erste Mal in dem belgischen</p>
+<p>Magazin &quot;Spirou&quot; auf. Eine Erfolgs-</p>
+<p>geschichte begann. Idee beim Frühstück</p>
+<p>Es schlumpft sich international verschieden. Die Idee für die Schlumpf-Reihe kam Peyo</p>
+<p>Doch überall geht es um das Gleiche: die am Frühstückstisch. &quot;Gib mir doch mal das</p>
+<p>legendären Abenteuer von Papa Schlumpf, Schlumpf rüber&quot;, sagte er zu einem Freund, als</p>
+<p>Schlumpfine, Fauli und Baby Schlumpf. In 25 ihm das Wort für Salzstreuer nicht einfiel. Die</p>
+<p>Sprachen hat man die Schlümpfe-Comics Schlumpfsprache war geboren. Am Anfang</p>
+<p>übersetzt, es gibt sie als Zeichentrickfilm und waren die Schlümpfe Nebenfiguren in einer</p>
+<p>demnächst sollen die kleinen Helden ganz groß anderen Comic-Serie, doch bald stiegen sie</p>
+<p>in einem 3-D Film auf die Leinwand kommen. schnell zu einer der beliebtesten Serien der</p>
+<p>Kurz gesagt – beziehungsweise &quot;geschlumpft&quot;: Welt auf.</p>
+<p>Fast jeder kennt die Einwohner von</p>
+<p>Schlumpfhausen. Schlümpfe-Ausstellung auf Tour</p>
+<p>Was viele nicht wissen, ist, dass die In der belgischen Hauptstadt Brüssel</p>
+<p>Schlümpfe aus Belgien kommen. Pierre befindet sich das berühmte Comic-Museum, in</p>
+<p>Culliford alias Peyo hat sie in Brüssel erfunden, dem den blau-weißen Zwergen zum 50-jährigen</p>
+<p>bevor sie in den USA als Zeichentrickserie Bestehen eine Ausstellung gewidmet wird.</p>
+<p>produziert wurden und auf diesem Wege die Marc, ein häufiger Museumsbesucher, ist stolz</p>
+<p>Welt eroberten. darauf, dass die Schlümpfe aus seinem</p>
+<p>Heimatland kommen. Sie vermitteln eine sehr</p>
+<p>Universelle Werte positive Botschaft und sind eine gute</p>
+<p>Die Leute sind an Peyos Werk fasziniert, Darstellung von Belgien.</p>
+<p>was an den Eigenschaften der Schlümpfe liegt. Doch auch wenn die Schlümpfe Belgier sind:</p>
+<p>Peyo ist auch ein fabelhafter Geschichten- für ihre vielen Fans außerhalb der Comic-</p>
+<p>erzähler. Anhand von Schlumpfgeschichten Metropole Brüssel ziehen sie in einer</p>
+<p>spricht er im Prinzip von universellen Werten. wandernden Ausstellung durch Europa.</p>
+<p>(Nach Anne-Sophie Legge, http://www.dw-world.de, September 2008)</p>
+<p>M101-251-1-1 3</p>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 1</div>
+<p class="aufgabe-instruction">Entscheiden Sie, ob folgende Behauptungen richtig (R) oder falsch (F) sind, und markieren Sie
+jeweils den entsprechenden Buchstaben.</p>
+<div class="question-item"><span class="q-num">1.</span><span class="q-text">Die Schlümpfe-Comics sind in 25 Sprachen übersetzt. (1) R F</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">2.</span><span class="q-text">Die Schlümpfe sind witzige blau-weiße Comic- und Zeichentrickfiguren. (1) R F</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">3.</span><span class="q-text">Die Schlümpfe wurden in den USA erfunden. (1) R F</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">4.</span><span class="q-text">Das, was die Leute fasziniert, sind die Eigenschaften der Schlümpfe. (1) R F</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">5.</span><span class="q-text">In den Schlumpf-Geschichten entdecken die Leser auch Werte wie Solidarität und Toleranz. (1) R F</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">6.</span><span class="q-text">Die Schlümpfe wurden sofort Hauptfiguren in einer Comic-Serie. (1) R F</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">7.</span><span class="q-text">Die Schlümpfe haben in Brüssel seit 50 Jahren ein eigenes Museum. (1) R F</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">8.</span><span class="q-text">Die Schlümpfe-Ausstellung wandert aus der belgischen Hauptstadt durch Europa. (1) R F</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2010-Spo-0"><h4>Rešitve – Aufgabe 1</h4><div class="sol-row"><span class="sol-num">1.</span><span class="sol-ans">R</span></div>
+<div class="sol-row"><span class="sol-num">2.</span><span class="sol-ans">R</span></div>
+<div class="sol-row"><span class="sol-num">3.</span><span class="sol-ans">F</span></div>
+<div class="sol-row"><span class="sol-num">4.</span><span class="sol-ans">R</span></div>
+<div class="sol-row"><span class="sol-num">5.</span><span class="sol-ans">R</span></div>
+<div class="sol-row"><span class="sol-num">6.</span><span class="sol-ans">F</span></div>
+<div class="sol-row"><span class="sol-num">7.</span><span class="sol-ans">F</span></div>
+<div class="sol-row"><span class="sol-num">8.</span><span class="sol-ans">R</span></div></div></div>
+</div>
+<div class="text-block">
+<h3>Ein Wasserhaus für Südafrika Unterstützt wird der Bau des – Wasserhauses von deutschen Partnern. Dazu</h3>
+<p>gehören neben der Universität Potsdam, die</p>
+<p>das Projekt ent-wickelt hat, mehrere deutsche</p>
+<p>Unternehmen aus dem Wasser- und</p>
+<p>Energiesektor, die die nötigen Technologien</p>
+<p>liefern, sowie das Bundesministerium für</p>
+<p>Bildung und Forschung. Insgesamt fördert die</p>
+<p>deutsche Seite das Wasserhaus mit 1,3</p>
+<p>Millionen Euro. Noch im August soll mit dem</p>
+<p>Bau begonnen werden; für den kommenden</p>
+<p>Februar ist die Eröffnung des Wasserhauses</p>
+<p>geplant.</p>
+<p>Wasser zum Waschen und Duschen</p>
+<p>Der ungewöhnliche Platz ist zwar mit</p>
+<p>Ziel sei es, die Menschen in ländlichen</p>
+<p>hartem, grauem Beton überzogen und mit</p>
+<p>Kommunen so effektiv wie möglich mit Wasser</p>
+<p>seltsamen bunten Linien markiert, trotzdem</p>
+<p>zu versorgen, erläutert Projektleiter Konrad</p>
+<p>haben ihn die Kinder schnell zum</p>
+<p>Soyez von der Universität Potsdam die Idee.</p>
+<p>Fußballspielen und Herumtoben entdeckt.</p>
+<p>Für das Wasserhaus bedeutet das: Reines</p>
+<p>Schließlich liegt er doch ganz nah an dem Ort,</p>
+<p>Trinkwasser ist nur für diesen Zweck gedacht.</p>
+<p>an dem sie wohnen, an den kleinen rotbraunen</p>
+<p>Beim Duschen oder Waschen wird recyceltes</p>
+<p>Township-Häusern der Gemeinde Ikwezi in</p>
+<p>Wasser verwendet. &quot;Beim Betrieb setzen wir</p>
+<p>der südafrikanischen Provinz Eastern Cape.</p>
+<p>auch auf Solarenergie. Damit lässt sich das</p>
+<p>An diesem Tag Anfang Juli wird auf dem Platz</p>
+<p>Wasser erwärmen und die Räume des</p>
+<p>allerdings kein Fußball gespielt. Einiges ist</p>
+<p>Wasserhauses zu bestimmten Zeiten heizen&quot;,</p>
+<p>dennoch los. Die Gemeinde hat ein Festzelt</p>
+<p>sagt Soyez.</p>
+<p>aufgebaut, und viele der rund 10.000</p>
+<p>Damit die Anlagen des Wasserhauses</p>
+<p>Einwohner von Ikwezi haben sich um den</p>
+<p>später auch gewartet werden können, wollen</p>
+<p>Platz versammelt. Sie wollen hier ein</p>
+<p>die deutschen und südafrikanischen</p>
+<p>besonderes Ereignis miterleben – die</p>
+<p>Projektpartner einige Einwohner der Gemeinde</p>
+<p>Grundsteinlegung für ein wichtiges Bauprojekt,</p>
+<p>außerdem schulen und sie mit der Technologie</p>
+<p>das ihre Lebens-situation deutlich verbessern</p>
+<p>vertraut machen. Schon jetzt, sagt Soyez,</p>
+<p>dürfte: das erste kommunale Wasserhaus in</p>
+<p>zeigten auch andere südafrikanische</p>
+<p>Südafrika.</p>
+<p>Kommunen in der Nachbarschaft von Ikwezi</p>
+<p>Interesse an dem Projekt. Ein gutes Signal:</p>
+<p>Unter einem Dach: Trinkwasser,</p>
+<p>Denn bei einem einzigen Wasserhaus soll es</p>
+<p>Duschen und Waschbecken</p>
+<p>nicht bleiben. Geht das Konzept auf, sind</p>
+<p>Für die Bevölkerung der südafrikanischen</p>
+<p>weitere Häuser in Südafrika und anderen</p>
+<p>Gemeinde hat das Wasserhaus eine große</p>
+<p>afrikanischen Ländern geplant.</p>
+<p>Bedeutung. Denn Ikwezi liegt in einer</p>
+<p>Mit seinem neuen Wasserhaus könnte</p>
+<p>Halbwüstenlandschaft, in der es kaum regnet.</p>
+<p>Ikwezi ein Vorbild werden für eine</p>
+<p>Die Region leidet unter extremem Wasser-</p>
+<p>fortschrittliche Wasserversorgung in Afrika –</p>
+<p>mangel und schlechter Wasserqualität. Wer</p>
+<p>und damit auch seinem Namen alle Ehre</p>
+<p>hier Wasser braucht, muss es häufig äußerst</p>
+<p>machen, der in Südafrika in der Sprache der</p>
+<p>mühsam und beschwerlich in großen Kanistern</p>
+<p>Xhosa für den Beginn einer neuen, besseren</p>
+<p>oder Plastikeimern an Wasserstellen abfüllen</p>
+<p>Ära steht.</p>
+<p>und nach Hause transportieren. Mit dem</p>
+<p>Wasserhaus soll sich dies ändern. Unter einem</p>
+<p>Dach gibt es auf rund 118 Quadratmetern</p>
+<p>Trinkwasser sowie Waschräume mit Duschen</p>
+<p>und Waschbecken für die Körperpflege oder</p>
+<p>das Waschen von Wäsche.</p>
+<p>(Nach Deutschland Magazine, http://www.magazine-deutschland.de/, September 2008)</p>
+<p>M101-251-1-1 5</p>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 2</div>
+<p class="aufgabe-instruction">Beantworten Sie kurz die folgenden Fragen. Die richtigen Lösungen finden Sie nur im Text.</p>
+<div class="question-item"><span class="q-num">9.</span><span class="q-text">Was haben die Kinder in der Nähe ihres Wohnortes entdeckt? (1) ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">10.</span><span class="q-text">Warum haben sich die Einwohner von Ikwezi um diesen Platz versammelt? (1) ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">11.</span><span class="q-text">Wodurch sollte die Lebenssituation der Gemeinde Ikwezi deutlich verbessert werden? (1) ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">12.</span><span class="q-text">In was für einer Landschaft liegt die südafrikanische Gemeinde Ikwezi? (1) ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">13.</span><span class="q-text">Worunter leiden die Bewohner dieser Region? (1) ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">14.</span><span class="q-text">Wie wird das Wasser nach Hause gebracht? (1) ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">15.</span><span class="q-text">Wann soll man mit dem Bau anfangen? (1) ___</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">16.</span><span class="q-text">Wer zeigt noch Interesse an dem Projekt? (1) ___ 6 M101-251-1-1</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2010-Spo-1"><h4>Rešitve – Aufgabe 2</h4><div class="sol-row"><span class="sol-num">9.</span><span class="sol-ans">Einen (ungewöhnlichen) Platz (zum Fußballspielen)</span></div>
+<div class="sol-row"><span class="sol-num">10.</span><span class="sol-ans">Sie wollen ein besonderes Ereignis miterleben.</span></div>
+<div class="sol-row"><span class="sol-num">11.</span><span class="sol-ans">Durch das erste kommunale Wasserhaus in Südafrika</span></div>
+<div class="sol-row"><span class="sol-num">12.</span><span class="sol-ans">In einer Halbwüstenlandschaft (in der es kaum regnet)</span></div>
+<div class="sol-row"><span class="sol-num">13.</span><span class="sol-ans">Unter extremem Wassermangel und schlechter Wasserqualität</span></div>
+<div class="sol-row"><span class="sol-num">14.</span><span class="sol-ans">Mühsam und beschwerlich / In großen Kanistern oder Plastikeimern</span></div>
+<div class="sol-row"><span class="sol-num">15.</span><span class="sol-ans">Im August</span></div>
+<div class="sol-row"><span class="sol-num">16.</span><span class="sol-ans">Andere südafrikanische Kommunen</span></div></div></div>
+</div>
+<div class="aufgabe">
+<div class="aufgabe-title">Aufgabe 3</div>
+<p class="aufgabe-instruction">Ergänzen Sie die Sätze. Die richtigen Lösungen finden Sie nur im Text.</p>
+<div class="question-item"><span class="q-num">17.</span><span class="q-text">Der ungewöhnliche Platz in der Nähe von Ikwezi wurde von den Kindern zum (1) ___ benutzt.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">18.</span><span class="q-text">Der Platz liegt ganz nah an dem ___, (1) in dem die Menschen wohnen.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">19.</span><span class="q-text">Die Grundsteinlegung wollen alle Einwohner von Ikwezi (1) ___.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">20.</span><span class="q-text">Das Wasserhaus hat für die Bevölkerung der südafrikanischen Gemeinde eine (1) ___.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">21.</span><span class="q-text">Die deutschen Partner helfen bei ___ (1) des Wasserhauses.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">22.</span><span class="q-text">Für den kommenden Februar ist ___ (1) des Wasserhauses vorgesehen.</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">23.</span><span class="q-text">Durch das Projekt will man die Leute mit Wasser ___. (1)</span></div><div class="answer-line"></div>
+<div class="question-item"><span class="q-num">24.</span><span class="q-text">Das neue Wasserhaus ist ein ___ für eine moderne (1) Lösung des Wasserproblems in Afrika. M101-251-1-1 7</span></div><div class="answer-line"></div>
+<div class="sol-toggle"><button class="btn-sol" onclick="toggleSol(this)">▼ Pokaži rešitve</button><div class="sol-box" id="sol-2010-Spo-2"><h4>Rešitve – Aufgabe 3</h4><div class="sol-row"><span class="sol-num">17.</span><span class="sol-ans">Fußballspielen/Herumtoben</span></div>
+<div class="sol-row"><span class="sol-num">18.</span><span class="sol-ans">Ort</span></div>
+<div class="sol-row"><span class="sol-num">19.</span><span class="sol-ans">miterleben</span></div>
+<div class="sol-row"><span class="sol-num">20.</span><span class="sol-ans">große Bedeutung</span></div>
+<div class="sol-row"><span class="sol-num">21.</span><span class="sol-ans">dem Bau</span></div>
+<div class="sol-row"><span class="sol-num">22.</span><span class="sol-ans">die Eröffnung</span></div>
+<div class="sol-row"><span class="sol-num">23.</span><span class="sol-ans">versorgen</span></div>
+<div class="sol-row"><span class="sol-num">24.</span><span class="sol-ans">Vorbild</span></div></div></div>
+</div>
+</div>
+
+<nav class="exam-nav">
+  <a href="2010-autumn.html">← Jesenski 2010</a>
+  <a class="next" href="2011-autumn.html">Jesenski 2011 →</a>
+</nav>
+</main>
+<script>
+// Dark mode
+(function() {
+  const saved = localStorage.getItem('theme');
+  const sys   = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const theme = saved || (sys ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+
+function toggleTheme() {
+  const root  = document.documentElement;
+  const theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+  updateThemeBtn();
+}
+
+function updateThemeBtn() {
+  const btn   = document.getElementById('theme-btn');
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+}
+
+window.addEventListener('DOMContentLoaded', updateThemeBtn);
+
+// Solutions toggle
+function toggleSol(btn) {
+  const box = btn.nextElementSibling;
+  const open = box.classList.toggle('open');
+  btn.textContent = open ? '▲ Skrij rešitve' : '▼ Pokaži rešitve';
+}
+
+// Live search for freq table
+function filterTable(inputId, tableId) {
+  const q    = document.getElementById(inputId).value.toLowerCase();
+  const rows = document.getElementById(tableId).querySelectorAll('tbody tr');
+  rows.forEach(r => { r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
+}
+</script>
+</body>
+</html>
